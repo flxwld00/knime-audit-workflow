@@ -1,0 +1,53 @@
+{
+  "workflow": {
+    "name": "Incorrect Totals",
+    "audit_objective": "Identify transactions where the recorded document total (e.g., invoice total, PO line total) does not match the amount that should result from the underlying calculation (quantity × unit price).",
+    "risk_addressed": "Incorrect or manipulated totals can lead to overpayments/underpayments, misstated expenses/revenue, and potential fraud (e.g., changing the invoice total while leaving quantity and price unchanged). Data-quality issues (missing values, wrong formats, invalid dates) can also hide or distort exceptions.",
+    "description": "This workflow is a guided, dashboard-driven audit test for detecting incorrect total amounts in transactional data (such as invoices, purchase orders, or accounts receivable). The user uploads an Excel file, reviews basic dataset statistics and data-quality checks, selects the relevant fields (quantity, unit price, total, date, etc.), and then the workflow calculates an 'expected total' (quantity × unit price) and compares it to the provided total. Rows with differences are flagged as exceptions and presented in an analysis dashboard, from which an audit-ready report can be generated.\n\nEnd-to-end data flow (chronological):\n1) File Upload: the Excel file is uploaded and read into a KNIME data table; a preview is shown.\n2) Statistics of Dataset: the same table is profiled to show row/column counts, summary statistics, and missing values (for transparency before testing).\n3) Data Validation: optional validation views run checks (numeric, string, date, missing values, threshold/range checks) so the auditor can understand data issues that could affect the test.\n4) Field Selection: the auditor maps which columns represent quantity, unit price, document total, and other relevant fields; these selections are stored as flow variables.\n5) Incorrect Totals: using the chosen columns, the workflow computes expected totals, calculates the difference vs. the recorded total, labels exceptions, formats values, and produces charts/tables.\n6) Analysis Dashboard & Report: results are displayed and the user can generate a full report or capture the current execution and exception list for documentation/escalation."
+  },
+  "stages": [
+    {
+      "stage_number": 1,
+      "stage_name": "File Upload",
+      "stage_objective": "Let the user provide the transaction dataset (Excel) and convert it into a KNIME table for the rest of the workflow.",
+      "logical_role": "Data ingestion (user-driven input) and initial preview.",
+      "risk_focus": "Using the wrong file/version, missing required sheets/columns, or inconsistent file structure that could invalidate the audit test."
+    },
+    {
+      "stage_number": 2,
+      "stage_name": "Statistics of Dataset",
+      "stage_objective": "Provide a quick profile of the dataset (size, basic numeric summaries, and missing values) while passing the data forward unchanged.",
+      "logical_role": "Data understanding / profiling (sanity checks before analysis).",
+      "risk_focus": "Incomplete populations, missing key fields, or extreme/outlier values that may indicate data extraction issues or increase false positives/negatives."
+    },
+    {
+      "stage_number": 3,
+      "stage_name": "Data Validation",
+      "stage_objective": "Run optional data-quality checks (numeric validity, string checks, date checks, missing values, and range/threshold checks) to assess readiness for the incorrect-totals test.",
+      "logical_role": "Quality assurance and issue surfacing (interactive validation views).",
+      "risk_focus": "Bad formats (e.g., numbers stored as text), invalid dates, or missing values that could hide exceptions or create misleading differences."
+    },
+    {
+      "stage_number": 4,
+      "stage_name": "Field Selection",
+      "stage_objective": "Allow the auditor to map the correct columns (quantity, unit price, total amount, invoice date, etc.) and store these choices as flow variables for downstream calculations.",
+      "logical_role": "Parameterization / user mapping of business fields to the analytic test.",
+      "risk_focus": "Wrong column mapping (e.g., selecting the wrong total field) leading to incorrect calculations and unreliable audit conclusions."
+    },
+    {
+      "stage_number": 5,
+      "stage_name": "Incorrect Totals",
+      "stage_objective": "Calculate expected totals (quantity × unit price), compare against the recorded total, compute differences, and label/format exception rows for review.",
+      "logical_role": "Core audit analytic (recalculation and exception detection) with result visualization (table + chart).",
+      "risk_focus": "Over/understated totals from error, rounding, pricing issues, or intentional manipulation; potential overpayments and financial misstatement."
+    },
+    {
+      "stage_number": 6,
+      "stage_name": "Analysis Dashboard & Report",
+      "stage_objective": "Present the results in a dashboard and support audit documentation by generating a report and/or an exception package for follow-up.",
+      "logical_role": "Communication and evidence packaging (reporting / escalation).",
+      "risk_focus": "Lack of audit trail or incomplete documentation of identified exceptions; failure to escalate material issues in time."
+    }
+  ],
+  "control_objectives": []
+}
