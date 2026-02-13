@@ -1,0 +1,8 @@
+{
+  "workflow_name": "Incorrect Totals",
+  "workflow_objective": "Identify transactions where the recorded document total (e.g., invoice total, PO line total) does not match the amount that should result from the underlying calculation (quantity × unit price).",
+  "risk_addressed": "Incorrect or manipulated totals can lead to overpayments/underpayments, misstated expenses/revenue, and potential fraud (e.g., changing the invoice total while leaving quantity and price unchanged). Data-quality issues (missing values, wrong formats, invalid dates) can also hide or distort exceptions.",
+  "generated_at": "2026-02-13T09:50:43.852Z",
+  "controls": [],
+  "warnings": []
+}

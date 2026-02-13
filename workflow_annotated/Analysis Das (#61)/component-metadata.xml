@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component-metadata content-type="text/html" xmlns="http://www.knime.org/core/node/workflow/metadata/v1.0">
+    <last-modified>2025-09-28T20:41:14.553+02:00</last-modified>
+    <description/>
+    <component-type>Sink</component-type>
+    <icon>iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAFGklEQVR4Xu2dT6htUxzHfyQlBjdFiHpKkT/JiEw8FBKSCaWcYmZEpIz8KTFlYiRhRsbKxNQIpYxIr5RS/pQSwrPW2e/cs9Zn/84+e597v+/uve/vU9/Bba3lt/b3w73nvvNyzIJJs5dyKuX0zPNDynU2Ae639uXnmh9tAlIetvbF55zRS6GQt1IWM0l+ltNORi2FQvLXc4HPNgkpvPSchfyLr0cphZees5AXrZEwaim89JyF5K9z+aOW4l16Lmx6tlFL2XTpOdD1bKOV0nXpqbPt2UYpZdulp0yfZxudlD6Xnip9n21UUvpeeooMebbRSBly6akx9NlGIWXopafELs925FJ2ufRU2PXZjlTKrpeeAgd5tiOTcpBLjx0+29C3Ft7A+Ry5FF56zkIOK/ntYBm89JyEKN+eljFnIXum+wscMuYsJJOl5GdaHDB8O1jG3IUcFuxJBgeFEB/2JIODQogPe5LBQSHEhz3J4KAQ4sOeZHBQCPFhTzI4KIT4sCcZHBRCfNiTDA4KIT7sSQYHhRAf9iSDg0KID3uSwUEhxIc9yeCgEOLDnmRwUAjxYU8yOCiE+LAnGRwUQnzYkwwOCiE+7EkGB4UQH/Ykg4NCiA97ksFBIcSHPcngoBDiw55kcFAI8WFPMjgohPiwJxkcFEJ82JMMDgohPuxJBgeFEB/2JIODQogPe5LBQSHEhz3J4KAQ4sOeZHBQCPFhTzI4KIT4sCcZHBRCfNiTDA4KIT7sSQYHhRAf9iSDg0KID3uSwUEhxIc9yeCgEOLDnmRwUAjxYU8yOCiE+LAnGRwUQnzYkwwOCiE+7EkGB4UQH/Ykg4NCiA97ksFBfYVcZe3/H0iZx1JOplx6Zv8mrrf22VVOply9v7ObPWuf35Yblif7wZ5kcFBfIQ9Zfa4rX1gjyOMZa+9nvkt5IeXCM2c8crk8ty3PL0/2gz3J4CCFkFXeTzk3Hy7oI2SVb1Nubo61CCFWn3sz5SXk7ZSfse+1fLiAQl5JeS7l2ZTXUz7H+m8pNy5P1lDIB9a+D3P78mQ/2JMMDtpVyDX18j6XpHxp631/Wv1zhULOK9ZW3Jfyq633fJNyfrWjLeTeevnAsCcZHHTYQjK3Wb13Uaz1EZK5O+U/W+97ul4OIUOEnJPyh633vlys9RWS+cTW+77CWgix+tzZEPKkrffl/1ouL9ZCiNXnuoTcavXeRbE2RMgtVu+9p1gLIVaf2yTkRMrXtt73V8plxfoQIfmX0XLv48UahXya8m5HbmqO9YY9yeCgXYV8bO2H/izlb+zb9rK3S0h+xVbufapYo5Btya/chsCeZHDQrkL6JP9esu0Xwy4hV1i994liLYRY+yG9/JLyUcqdzbEWQ4TkbzPl3geLNQrJsk505AIbBnuSwUG7CrnD2g995XJnN0OE5J8Z5d7y5xaFxA/1erk3Q4R8aOt9p7AWQqw+pxaSX/KWLxBerZdDyNkUkj+v43tb7/kp5eJqRwiRCbnLmjemch5Necea311W6/9Y8zEUJIRYfe6whHTl95RHmmMtQojV55RC8h/Zv2fNK7dNHHsh11r9Zg+/p/cl/9F8+c8pk9+2fSDlov3dm8m/xZdnd/0XZBPsSQYH9RVy3GBPMjgohPiwJxkcFEJ82JMMDgohPuxJBgeFEB/2JIODQogPe5LBQSHEhz3J4KChnxd7XHJkn2MY6RcZys+LnXNk7Jnu82LnGr45duhkKflb1yKyNbmn3Fdv/gcVA5fGY4IR8wAAAABJRU5ErkJggg==</icon>
+    <in-ports>
+        <port name="Port 1">No description available</port>
+    </in-ports>
+    <out-ports/>
+</component-metadata>

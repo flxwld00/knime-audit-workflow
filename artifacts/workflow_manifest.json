@@ -1,0 +1,100 @@
+{
+  "workflow_name": "Incorrect Totals",
+  "created_at": "2026-02-13T09:38:22.356Z",
+  "updated_at": "2026-02-13T09:50:43.853Z",
+  "stages": [
+    {
+      "stage_number": 1,
+      "name": "File Upload",
+      "expected_documentable": 7,
+      "documented": 7,
+      "status": "done",
+      "is_chunked": false,
+      "artifacts": [
+        "artifacts/stage_01_file_upload.md"
+      ],
+      "missing_ids": [],
+      "extra_ids": [],
+      "semantic_status": "aligned"
+    },
+    {
+      "stage_number": 2,
+      "name": "Statistics of Dataset",
+      "expected_documentable": 8,
+      "documented": 8,
+      "status": "done",
+      "is_chunked": false,
+      "artifacts": [
+        "artifacts/stage_02_statistics_of_dataset.md"
+      ],
+      "missing_ids": [],
+      "extra_ids": [],
+      "semantic_status": "aligned"
+    },
+    {
+      "stage_number": 3,
+      "name": "Data Validation",
+      "expected_documentable": 179,
+      "documented": 177,
+      "status": "done",
+      "is_chunked": true,
+      "artifacts": [
+        "artifacts/stage_03_data_validation__part_01.md",
+        "artifacts/stage_03_data_validation__part_02.md",
+        "artifacts/stage_03_data_validation__part_03.md"
+      ],
+      "missing_ids": [],
+      "extra_ids": [],
+      "semantic_status": "aligned"
+    },
+    {
+      "stage_number": 4,
+      "name": "Field Selection",
+      "expected_documentable": 9,
+      "documented": 9,
+      "status": "done",
+      "is_chunked": false,
+      "artifacts": [
+        "artifacts/stage_04_field_selection.md"
+      ],
+      "missing_ids": [],
+      "extra_ids": [],
+      "semantic_status": "aligned"
+    },
+    {
+      "stage_number": 5,
+      "name": "Incorrect Totals",
+      "expected_documentable": 19,
+      "documented": 19,
+      "status": "done",
+      "is_chunked": false,
+      "artifacts": [
+        "artifacts/stage_05_incorrect_totals.md"
+      ],
+      "missing_ids": [],
+      "extra_ids": [],
+      "semantic_status": "aligned"
+    },
+    {
+      "stage_number": 6,
+      "name": "Analysis Dashboard & Report",
+      "expected_documentable": 85,
+      "documented": 85,
+      "status": "done",
+      "is_chunked": true,
+      "artifacts": [
+        "artifacts/stage_06_analysis_dashboard___report__part_01.md",
+        "artifacts/stage_06_analysis_dashboard___report__part_02.md"
+      ],
+      "missing_ids": [],
+      "extra_ids": [],
+      "semantic_status": "aligned"
+    }
+  ],
+  "qa": {
+    "coverage_match": true,
+    "semantic_alignment": true,
+    "semantic_warnings": [],
+    "rerun_targets": []
+  }
+}

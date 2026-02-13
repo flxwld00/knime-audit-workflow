@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component-metadata content-type="text/html" xmlns="http://www.knime.org/core/node/workflow/metadata/v1.0">
+    <last-modified>2025-10-02T14:39:29.932+02:00</last-modified>
+    <description/>
+    <component-type>Manipulator</component-type>
+    <icon>iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAD/UlEQVR4Xu2dv4vUQBTH36lYiIVYiBbCVVoI2ttdIxYWoqXNNRZW9iKks7w/QLCw9Q8QLcUfYKG1lWxpIdqIeCjqfM2GnZnbfZlJ8kKcfD/w4HZmkrzvPibJm5nbESGEEEL+fw47e+HszwwNuqHflOPObsSFCufloKNzMug3A9F+KvWFqqhuExfloJNzMug346GEF7sfVq8lDshVZ9sFG/SNEpB7El5o4eyM32ADcUDMHJwIo+i95ey3rC7y1dmFoMVmRnFwQpjr3XG2L6sL4G+UpWLu4MQw1YtegN7QnBy9BL0lB1MHJ4iZXjwfFhKeHM+RXMwcnCitevElno4LW0Cu8V7CE+MNqwutDhaGqrdaFn6U9ATFzzUaw+euGafqYIGoev2Kz84u+5UbiHMN9BT0mK6oDhaIqvd5VPnd2XW/QUTXXENDdbBAVL1HnD2OGvxydsdvtKRPrqGhOlggSXofSNgIhrKGvrmGRpKDBZGsF70CvcNvjN5zSfrnGhrJDhZCll48P/Ac8Q/4GX3ukmtoZDlYANl68aaFNy7/oMa65hoasYMc7V0DchLkJv6BfXINjTggc7OkgABk72+lPui19Ms1NDhjmMEhqbvZVlQ+JJxTnyBN4Odm0E0IIYQQQgghhBBCCOkBBxcNOSb1rFgqHH43ZMvZE6kXQlTLz21wgsqQSsKL+UuJNsEpXCNuSriQ7pOzs0GL9cQB4SKHAcDarW+yusgPSVsnDOKAmDg4Icz1npKD/yey69W3Ye7gxDDVe9TZSwkvsBe0aMfUwQliqveRhCd/JvmvcaYOTpBWvbednYwLE7gr4Yk/ODsRtEij1cHCUPVWy8J3kheUKxIuzP7i7FzQIh3VwQJR9foVqUHBF48ANMchMAhQV1QHC0TViyDkBAW3JNya/GNw6+qD6mCBqHrx5acGBQ9rPLT9tnio90V1sEBa9aYGZW9Z1xhed/Ha25dWBwsjSW9bUHajuoXUCeEQJDlYEMl6NwXlmtRDIU0ZhkgwVDIUyQ4WQpbedUHxDYOHGEQckthBDi5GaEGpvHZDEQdkbtYaELAuKJh42vIbDQQnqBJBUN5IfdArqadmLeAUbgZovB0XGsBFDoQQQgghhBBCCCGEEFICHO01JHdTMM6HGIKT524KxhlDQ+If6u+yKdjcLGlOvQtdf6g/DghXnQxAnx/qjwNi4uCEMNe7I/1+qN/cwYlhqpebguVjppebgnWjVS83BRsXVW+1LOSmYOOh6vUruCnYOKh6uSnY+Kh6uSnY+CTp5aZg45Gsl5uCjUOWXm4KZk+2Xm4KZmudBhe5Kdh4lhQQwE3BxrHUhPwf3BTM1qDb4q7TGy5yIIQQQkgZ/AWhQCsQHOHA3QAAAABJRU5ErkJggg==</icon>
+    <in-ports>
+        <port name="Port 1">No description available</port>
+    </in-ports>
+    <out-ports>
+        <port name="Port 1">No description available</port>
+    </out-ports>
+</component-metadata>

@@ -1,0 +1,3198 @@
+{
+  "workflow_name": "Incorrect Totals",
+  "knime_version": "5.7.0.v202509011500",
+  "author": "Brijesh AH",
+  "last_modified": "2025-10-02T12:34:21.806+02:00",
+  "description": "This workflow is useful to identify transactions that contain incorrect total amounts. It can be applied to a wide variety of data (e.g., invoices, purchase orders, accounts receivable etc.) This analytic identifies transactions where the total amount is incorrect based on a comparison with the calculated amount (unit quantity multiplied by unit price). These types of errors can be either unintentional or deliberate.",
+  "leaf_node_count": 283,
+  "container_node_count": 24,
+  "total_documentable_count": 307,
+  "stage_count": 6,
+  "max_nesting_depth": 4,
+  "stages": [
+    {
+      "stage_number": 1,
+      "name": "File Upload",
+      "component_id": "#230",
+      "type": "Component",
+      "path": "File Upload (#230)",
+      "annotation": "Data Reading",
+      "order_method": "annotation",
+      "leaf_count": 7,
+      "container_count": 0,
+      "documentable_count": 7,
+      "nesting_depth": 1,
+      "nodes": [
+        {
+          "id": "#75",
+          "name": "Text View",
+          "knime_type": "NativeNode",
+          "type_category": "view",
+          "annotation": null,
+          "path": "Text View (#75)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#221",
+          "name": "File Upload Widget",
+          "knime_type": "NativeNode",
+          "type_category": "widget",
+          "annotation": null,
+          "path": "File Upload Widget (#221)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#222",
+          "name": "Refresh Button Widget",
+          "knime_type": "NativeNode",
+          "type_category": "widget",
+          "annotation": null,
+          "path": "Refresh Button Widget (#222)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#3",
+          "name": "Excel Reader",
+          "knime_type": "NativeNode",
+          "type_category": "reader",
+          "annotation": null,
+          "path": "Excel Reader (#3)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#223",
+          "name": "Table View",
+          "knime_type": "NativeNode",
+          "type_category": "view",
+          "annotation": null,
+          "path": "Table View (#223)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#1",
+          "name": "Component Input",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Component Input (#1)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#2",
+          "name": "Component Output",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Component Output (#2)",
+          "is_container": false,
+          "children": []
+        }
+      ]
+    },
+    {
+      "stage_number": 2,
+      "name": "Statistics of Dataset",
+      "component_id": "#153",
+      "type": "Component",
+      "path": "Statistics o (#153)",
+      "annotation": "Data Exploration",
+      "order_method": "annotation",
+      "leaf_count": 8,
+      "container_count": 0,
+      "documentable_count": 8,
+      "nesting_depth": 1,
+      "nodes": [
+        {
+          "id": "#75",
+          "name": "Text View",
+          "knime_type": "NativeNode",
+          "type_category": "view",
+          "annotation": null,
+          "path": "Text View (#75)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#150",
+          "name": "Extract Table Dimension",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Extract Table Dimension (#150)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#154",
+          "name": "Table View",
+          "knime_type": "NativeNode",
+          "type_category": "view",
+          "annotation": null,
+          "path": "Table View (#154)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#155",
+          "name": "Table View",
+          "knime_type": "NativeNode",
+          "type_category": "view",
+          "annotation": null,
+          "path": "Table View (#155)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#159",
+          "name": "Component Input",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Component Input (#159)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#164",
+          "name": "Component Output",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Component Output (#164)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#218",
+          "name": "Statistics",
+          "knime_type": "NativeNode",
+          "type_category": "manipulation",
+          "annotation": null,
+          "path": "Statistics (#218)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#219",
+          "name": "Table View",
+          "knime_type": "NativeNode",
+          "type_category": "view",
+          "annotation": null,
+          "path": "Table View (#219)",
+          "is_container": false,
+          "children": []
+        }
+      ]
+    },
+    {
+      "stage_number": 3,
+      "name": "Data Validation",
+      "component_id": "#232",
+      "type": "Component",
+      "path": "Data Validat (#232)",
+      "annotation": "Data Validation",
+      "order_method": "annotation",
+      "leaf_count": 162,
+      "container_count": 17,
+      "documentable_count": 179,
+      "nesting_depth": 3,
+      "nodes": [
+        {
+          "id": "#1",
+          "name": "Component Input",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Component Input (#1)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#75",
+          "name": "Text View",
+          "knime_type": "NativeNode",
+          "type_category": "view",
+          "annotation": null,
+          "path": "Text View (#75)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#219",
+          "name": "Single Selection Widget",
+          "knime_type": "NativeNode",
+          "type_category": "widget",
+          "annotation": null,
+          "path": "Single Selection Widget (#219)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#218",
+          "name": "CASE Switch Start",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "CASE Switch Start (#218)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#220",
+          "name": "Component Output",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Component Output (#220)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#212",
+          "name": "Numeric Validation",
+          "knime_type": "SubNode",
+          "type_category": "validation",
+          "annotation": "Numeric Validation",
+          "path": "Component (#212)",
+          "is_container": true,
+          "children": [
+            {
+              "id": "#199",
+              "name": "Component Input",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Input (#199)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#197",
+              "name": "Column Filter Widget",
+              "knime_type": "NativeNode",
+              "type_category": "widget",
+              "annotation": null,
+              "path": "Column Filter Widget (#197)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#201",
+              "name": "Text View",
+              "knime_type": "NativeNode",
+              "type_category": "view",
+              "annotation": null,
+              "path": "Text View (#201)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#200",
+              "name": "Component Output",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Output (#200)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#164",
+              "name": "Numeric Fields_validation",
+              "knime_type": "SubNode",
+              "type_category": "validation",
+              "annotation": null,
+              "path": "Numeric Fiel (#164)",
+              "is_container": true,
+              "children": [
+                {
+                  "id": "#186",
+                  "name": "Component Input",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Input (#186)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#216",
+                  "name": "Component Output",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Output (#216)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#172",
+                  "name": "Extract Table Spec",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Extract Table Spec (#172)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#174",
+                  "name": "Empty Table Switch",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Empty Table Switch (#174)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#176",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#176)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#188",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#188)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#231",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#231)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#219",
+                  "name": "Number to String",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Number to String (#219)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#154",
+                  "name": "Column List Loop Start",
+                  "knime_type": "NativeNode",
+                  "type_category": "loop",
+                  "annotation": null,
+                  "path": "Column List Loop Start (#154)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#158",
+                  "name": "Column Renamer",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Renamer (#158)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#233",
+                  "name": "Java Snippet",
+                  "knime_type": "NativeNode",
+                  "type_category": "validation",
+                  "annotation": null,
+                  "path": "Java Snippet (#233)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#204",
+                  "name": "Row Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Row Filter (#204)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#207",
+                  "name": "Loop End",
+                  "knime_type": "NativeNode",
+                  "type_category": "loop",
+                  "annotation": null,
+                  "path": "Loop End (#207)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#192",
+                  "name": "Empty Table Switch",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Empty Table Switch (#192)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#194",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#194)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#208",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#208)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#164",
+                  "name": "Table View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Table View (#164)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#198",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#198)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#235",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#235)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#217",
+                  "name": "Variable Creator",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Variable Creator (#217)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#232",
+                  "name": "Table View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Table View (#232)",
+                  "is_container": false,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "#213",
+          "name": "String Evaluator",
+          "knime_type": "SubNode",
+          "type_category": "validation",
+          "annotation": "String Evaluator",
+          "path": "Component (#213)",
+          "is_container": true,
+          "children": [
+            {
+              "id": "#202",
+              "name": "Component Input",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Input (#202)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#203",
+              "name": "Component Output",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Output (#203)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#204",
+              "name": "Text View",
+              "knime_type": "NativeNode",
+              "type_category": "view",
+              "annotation": null,
+              "path": "Text View (#204)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#201",
+              "name": "char_column_selection",
+              "knime_type": "SubNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "char_column_ (#201)",
+              "is_container": true,
+              "children": [
+                {
+                  "id": "#1",
+                  "name": "Component Input",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Input (#1)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#2",
+                  "name": "Component Output",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Output (#2)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#199",
+                  "name": "Column Filter Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Column Filter Widget (#199)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#200",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#200)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#201",
+                  "name": "Variable Creator",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Variable Creator (#201)",
+                  "is_container": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "#165",
+              "name": "Character Fields_validation",
+              "knime_type": "SubNode",
+              "type_category": "validation",
+              "annotation": null,
+              "path": "Character Fi (#165)",
+              "is_container": true,
+              "children": [
+                {
+                  "id": "#182",
+                  "name": "Component Input",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Input (#182)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#2",
+                  "name": "Component Output",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Output (#2)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#202",
+                  "name": "Extract Table Spec",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Extract Table Spec (#202)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#204",
+                  "name": "Empty Table Switch",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Empty Table Switch (#204)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#205",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#205)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#208",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#208)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#231",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#231)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#196",
+                  "name": "Column List Loop Start",
+                  "knime_type": "NativeNode",
+                  "type_category": "loop",
+                  "annotation": null,
+                  "path": "Column List Loop Start (#196)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#198",
+                  "name": "Column Renamer",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Renamer (#198)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#214",
+                  "name": "Java Snippet",
+                  "knime_type": "NativeNode",
+                  "type_category": "validation",
+                  "annotation": null,
+                  "path": "Java Snippet (#214)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#212",
+                  "name": "Row Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Row Filter (#212)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#213",
+                  "name": "Loop End",
+                  "knime_type": "NativeNode",
+                  "type_category": "loop",
+                  "annotation": null,
+                  "path": "Loop End (#213)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#209",
+                  "name": "Empty Table Switch",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Empty Table Switch (#209)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#210",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#210)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#216",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#216)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#201",
+                  "name": "Table View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Table View (#201)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#232",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#232)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#236",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#236)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#233",
+                  "name": "Table View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Table View (#233)",
+                  "is_container": false,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "#214",
+          "name": "Date Validation",
+          "knime_type": "SubNode",
+          "type_category": "validation",
+          "annotation": "Date Validation",
+          "path": "Component (#214)",
+          "is_container": true,
+          "children": [
+            {
+              "id": "#203",
+              "name": "Component Input",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Input (#203)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#204",
+              "name": "Component Output",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Output (#204)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#205",
+              "name": "Text View",
+              "knime_type": "NativeNode",
+              "type_category": "view",
+              "annotation": null,
+              "path": "Text View (#205)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#202",
+              "name": "date_field_selection",
+              "knime_type": "SubNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "date_field_s (#202)",
+              "is_container": true,
+              "children": [
+                {
+                  "id": "#1",
+                  "name": "Component Input",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Input (#1)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#2",
+                  "name": "Component Output",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Output (#2)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#200",
+                  "name": "Column Filter Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Column Filter Widget (#200)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#217",
+                  "name": "Variable Creator",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Variable Creator (#217)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#218",
+                  "name": "Single Selection Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Single Selection Widget (#218)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#219",
+                  "name": "Merge Variables",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Merge Variables (#219)",
+                  "is_container": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "#166",
+              "name": "Date_ Fields_validation",
+              "knime_type": "SubNode",
+              "type_category": "validation",
+              "annotation": null,
+              "path": "Date_ Fields (#166)",
+              "is_container": true,
+              "children": [
+                {
+                  "id": "#181",
+                  "name": "Component Input",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Input (#181)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#2",
+                  "name": "Component Output",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Output (#2)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#226",
+                  "name": "Extract Table Spec",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Extract Table Spec (#226)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#204",
+                  "name": "Empty Table Switch",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Empty Table Switch (#204)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#208",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#208)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#210",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#210)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#227",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#227)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#196",
+                  "name": "Column List Loop Start",
+                  "knime_type": "NativeNode",
+                  "type_category": "loop",
+                  "annotation": null,
+                  "path": "Column List Loop Start (#196)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#198",
+                  "name": "Column Renamer",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Renamer (#198)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#216",
+                  "name": "Java Snippet",
+                  "knime_type": "NativeNode",
+                  "type_category": "validation",
+                  "annotation": null,
+                  "path": "Java Snippet (#216)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#212",
+                  "name": "Row Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Row Filter (#212)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#213",
+                  "name": "Loop End",
+                  "knime_type": "NativeNode",
+                  "type_category": "loop",
+                  "annotation": null,
+                  "path": "Loop End (#213)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#209",
+                  "name": "Empty Table Switch",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Empty Table Switch (#209)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#230",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#230)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#217",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#217)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#201",
+                  "name": "Table View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Table View (#201)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#231",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#231)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#233",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#233)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#232",
+                  "name": "Table View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Table View (#232)",
+                  "is_container": false,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "#215",
+          "name": "Missing value",
+          "knime_type": "SubNode",
+          "type_category": "validation",
+          "annotation": "Missing value",
+          "path": "Component (#215)",
+          "is_container": true,
+          "children": [
+            {
+              "id": "#197",
+              "name": "Component Input",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Input (#197)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#198",
+              "name": "Component Output",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Output (#198)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#199",
+              "name": "Text View",
+              "knime_type": "NativeNode",
+              "type_category": "view",
+              "annotation": null,
+              "path": "Text View (#199)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#196",
+              "name": "missing_value_column_selection",
+              "knime_type": "SubNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "missing_valu (#196)",
+              "is_container": true,
+              "children": [
+                {
+                  "id": "#1",
+                  "name": "Component Input",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Input (#1)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#2",
+                  "name": "Component Output",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Output (#2)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#194",
+                  "name": "Column Filter Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Column Filter Widget (#194)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#195",
+                  "name": "Variable Creator",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Variable Creator (#195)",
+                  "is_container": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "#169",
+              "name": "missing_fields_validation",
+              "knime_type": "SubNode",
+              "type_category": "validation",
+              "annotation": null,
+              "path": "missing_fiel (#169)",
+              "is_container": true,
+              "children": [
+                {
+                  "id": "#166",
+                  "name": "Component Input",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Input (#166)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#2",
+                  "name": "Component Output",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Output (#2)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#232",
+                  "name": "Extract Table Spec",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Extract Table Spec (#232)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#204",
+                  "name": "Empty Table Switch",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Empty Table Switch (#204)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#222",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#222)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#208",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#208)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#231",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#231)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#154",
+                  "name": "Column List Loop Start",
+                  "knime_type": "NativeNode",
+                  "type_category": "loop",
+                  "annotation": null,
+                  "path": "Column List Loop Start (#154)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#158",
+                  "name": "Column Renamer",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Renamer (#158)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#155",
+                  "name": "Java Snippet",
+                  "knime_type": "NativeNode",
+                  "type_category": "validation",
+                  "annotation": null,
+                  "path": "Java Snippet (#155)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#217",
+                  "name": "Row Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Row Filter (#217)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#218",
+                  "name": "Loop End",
+                  "knime_type": "NativeNode",
+                  "type_category": "loop",
+                  "annotation": null,
+                  "path": "Loop End (#218)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#219",
+                  "name": "Empty Table Switch",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Empty Table Switch (#219)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#230",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#230)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#223",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#223)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#221",
+                  "name": "Table View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Table View (#221)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#198",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#198)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#234",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#234)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#233",
+                  "name": "Table View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Table View (#233)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#227",
+                  "name": "Number to String",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Number to String (#227)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#235",
+                  "name": "Date_Time to String",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Date_Time to String (#235)",
+                  "is_container": false,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "#216",
+          "name": "Boundary Range based on threshold for Numeric field",
+          "knime_type": "SubNode",
+          "type_category": "validation",
+          "annotation": "Boundary Range based on threshold for Numeric field",
+          "path": "Component (#216)",
+          "is_container": true,
+          "children": [
+            {
+              "id": "#1",
+              "name": "Component Input",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Input (#1)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#2",
+              "name": "Component Output",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Output (#2)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#196",
+              "name": "Text View",
+              "knime_type": "NativeNode",
+              "type_category": "view",
+              "annotation": null,
+              "path": "Text View (#196)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#195",
+              "name": "boundary_thershold_selection",
+              "knime_type": "SubNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "boundary_the (#195)",
+              "is_container": true,
+              "children": [
+                {
+                  "id": "#181",
+                  "name": "Component Input",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Input (#181)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#183",
+                  "name": "Component Output",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Output (#183)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#180",
+                  "name": "Column Selection Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Column Selection Widget (#180)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#175",
+                  "name": "Integer Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Integer Widget (#175)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#176",
+                  "name": "Integer Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Integer Widget (#176)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#177",
+                  "name": "Merge Variables",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Merge Variables (#177)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#184",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#184)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#195",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#195)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#186",
+                  "name": "Refresh Button Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Refresh Button Widget (#186)",
+                  "is_container": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "#183",
+              "name": "BoundaryRange Checks",
+              "knime_type": "SubNode",
+              "type_category": "validation",
+              "annotation": null,
+              "path": "BoundaryRang (#183)",
+              "is_container": true,
+              "children": [
+                {
+                  "id": "#186",
+                  "name": "Component Input",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Input (#186)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#2",
+                  "name": "Component Output",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Output (#2)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#232",
+                  "name": "Extract Table Spec",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Extract Table Spec (#232)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#204",
+                  "name": "Empty Table Switch",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Empty Table Switch (#204)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#208",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#208)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#230",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#230)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#219",
+                  "name": "Java Snippet",
+                  "knime_type": "NativeNode",
+                  "type_category": "validation",
+                  "annotation": null,
+                  "path": "Java Snippet (#219)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#231",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#231)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#220",
+                  "name": "Column Renamer",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Renamer (#220)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#221",
+                  "name": "Column Renamer",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Renamer (#221)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#233",
+                  "name": "Double to Integer",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Double to Integer (#233)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#183",
+                  "name": "Table View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Table View (#183)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#198",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#198)",
+                  "is_container": false,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "#217",
+          "name": "Boundary Range Check for Date Field",
+          "knime_type": "SubNode",
+          "type_category": "validation",
+          "annotation": "Boundary Range Check for Date Field",
+          "path": "Component (#217)",
+          "is_container": true,
+          "children": [
+            {
+              "id": "#1",
+              "name": "Component Input",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Input (#1)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#2",
+              "name": "Component Output",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Output (#2)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#212",
+              "name": "Text View",
+              "knime_type": "NativeNode",
+              "type_category": "view",
+              "annotation": null,
+              "path": "Text View (#212)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#211",
+              "name": "boundary_thershold_selection",
+              "knime_type": "SubNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "boundary_the (#211)",
+              "is_container": true,
+              "children": [
+                {
+                  "id": "#181",
+                  "name": "Component Input",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Input (#181)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#183",
+                  "name": "Component Output",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Output (#183)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#180",
+                  "name": "Column Selection Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Column Selection Widget (#180)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#184",
+                  "name": "Date_Time Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Date_Time Widget (#184)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#185",
+                  "name": "Date_Time Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Date_Time Widget (#185)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#177",
+                  "name": "Merge Variables",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Merge Variables (#177)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#186",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#186)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#218",
+                  "name": "Single Selection Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Single Selection Widget (#218)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#219",
+                  "name": "Refresh Button Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Refresh Button Widget (#219)",
+                  "is_container": false,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "#210",
+              "name": "BoundaryRange Checks",
+              "knime_type": "SubNode",
+              "type_category": "validation",
+              "annotation": null,
+              "path": "BoundaryRang (#210)",
+              "is_container": true,
+              "children": [
+                {
+                  "id": "#186",
+                  "name": "Component Input",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Input (#186)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#2",
+                  "name": "Component Output",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Output (#2)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#232",
+                  "name": "Extract Table Spec",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Extract Table Spec (#232)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#204",
+                  "name": "Empty Table Switch",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Empty Table Switch (#204)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#208",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#208)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#230",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#230)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#219",
+                  "name": "Java Snippet",
+                  "knime_type": "NativeNode",
+                  "type_category": "validation",
+                  "annotation": null,
+                  "path": "Java Snippet (#219)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#231",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#231)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#220",
+                  "name": "Column Renamer",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Renamer (#220)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#221",
+                  "name": "Column Renamer",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Renamer (#221)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#183",
+                  "name": "Table View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Table View (#183)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#198",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#198)",
+                  "is_container": false,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage_number": 4,
+      "name": "Field Selection",
+      "component_id": "#233",
+      "type": "Component",
+      "path": "Field Select (#233)",
+      "annotation": "Identify Transactions with Incorrect Totals",
+      "order_method": "inferred_from_connections",
+      "leaf_count": 9,
+      "container_count": 0,
+      "documentable_count": 9,
+      "nesting_depth": 1,
+      "nodes": [
+        {
+          "id": "#75",
+          "name": "Text View",
+          "knime_type": "NativeNode",
+          "type_category": "view",
+          "annotation": null,
+          "path": "Text View (#75)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#1",
+          "name": "Component Input",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Component Input (#1)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#2",
+          "name": "Component Output",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Component Output (#2)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#102",
+          "name": "Column Filter",
+          "knime_type": "NativeNode",
+          "type_category": "manipulation",
+          "annotation": null,
+          "path": "Column Filter (#102)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#20",
+          "name": "Column Selection Widget",
+          "knime_type": "NativeNode",
+          "type_category": "widget",
+          "annotation": null,
+          "path": "Column Selection Widget (#20)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#21",
+          "name": "Column Selection Widget",
+          "knime_type": "NativeNode",
+          "type_category": "widget",
+          "annotation": null,
+          "path": "Column Selection Widget (#21)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#23",
+          "name": "Column Selection Widget",
+          "knime_type": "NativeNode",
+          "type_category": "widget",
+          "annotation": null,
+          "path": "Column Selection Widget (#23)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#24",
+          "name": "Column Selection Widget",
+          "knime_type": "NativeNode",
+          "type_category": "widget",
+          "annotation": null,
+          "path": "Column Selection Widget (#24)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#22",
+          "name": "Merge Variables",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Merge Variables (#22)",
+          "is_container": false,
+          "children": []
+        }
+      ]
+    },
+    {
+      "stage_number": 5,
+      "name": "Incorrect Totals",
+      "component_id": "#234",
+      "type": "Component",
+      "path": "Incorrect To (#234)",
+      "annotation": "Identify Transactions with Incorrect Totals",
+      "order_method": "inferred_from_connections",
+      "leaf_count": 18,
+      "container_count": 1,
+      "documentable_count": 19,
+      "nesting_depth": 2,
+      "nodes": [
+        {
+          "id": "#1",
+          "name": "Component Input",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Component Input (#1)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#51",
+          "name": "Component Output",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Component Output (#51)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#39",
+          "name": "Text View",
+          "knime_type": "NativeNode",
+          "type_category": "view",
+          "annotation": null,
+          "path": "Text View (#39)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#59",
+          "name": "Column Filter",
+          "knime_type": "NativeNode",
+          "type_category": "manipulation",
+          "annotation": null,
+          "path": "Column Filter (#59)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#4",
+          "name": "Expression",
+          "knime_type": "NativeNode",
+          "type_category": "manipulation",
+          "annotation": null,
+          "path": "Expression (#4)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#67",
+          "name": "Expression",
+          "knime_type": "NativeNode",
+          "type_category": "manipulation",
+          "annotation": null,
+          "path": "Expression (#67)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#61",
+          "name": "Expression",
+          "knime_type": "NativeNode",
+          "type_category": "manipulation",
+          "annotation": null,
+          "path": "Expression (#61)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#62",
+          "name": "Column Filter",
+          "knime_type": "NativeNode",
+          "type_category": "manipulation",
+          "annotation": null,
+          "path": "Column Filter (#62)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#63",
+          "name": "Column Appender",
+          "knime_type": "NativeNode",
+          "type_category": "manipulation",
+          "annotation": null,
+          "path": "Column Appender (#63)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#40",
+          "name": "Color Manager",
+          "knime_type": "NativeNode",
+          "type_category": "manipulation",
+          "annotation": null,
+          "path": "Color Manager (#40)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#42",
+          "name": "Pie Chart",
+          "knime_type": "NativeNode",
+          "type_category": "view",
+          "annotation": null,
+          "path": "Pie Chart (#42)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#65",
+          "name": "String to Number",
+          "knime_type": "NativeNode",
+          "type_category": "manipulation",
+          "annotation": null,
+          "path": "String to Number (#65)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#55",
+          "name": "Column Resorter",
+          "knime_type": "NativeNode",
+          "type_category": "manipulation",
+          "annotation": null,
+          "path": "Column Resorter (#55)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#64",
+          "name": "Number Format Manager",
+          "knime_type": "NativeNode",
+          "type_category": "manipulation",
+          "annotation": null,
+          "path": "Number Format Manager (#64)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#41",
+          "name": "Table View",
+          "knime_type": "NativeNode",
+          "type_category": "view",
+          "annotation": null,
+          "path": "Table View (#41)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#66",
+          "name": "Parameterize column selection",
+          "knime_type": "MetaNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Parameterize (#66)",
+          "is_container": true,
+          "children": [
+            {
+              "id": "#56",
+              "name": "Variable to Table Row",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Variable to Table Row (#56)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#57",
+              "name": "Create Collection Column",
+              "knime_type": "NativeNode",
+              "type_category": "manipulation",
+              "annotation": null,
+              "path": "Create Collection Column (#57)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#58",
+              "name": "Table Row to Variable",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Table Row to Variable (#58)",
+              "is_container": false,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage_number": 6,
+      "name": "Analysis Dashboard & Report",
+      "component_id": "#61",
+      "type": "Component",
+      "path": "Analysis Das (#61)",
+      "annotation": "Dashboard & Report Generation",
+      "order_method": "annotation",
+      "leaf_count": 79,
+      "container_count": 6,
+      "documentable_count": 85,
+      "nesting_depth": 4,
+      "nodes": [
+        {
+          "id": "#61",
+          "name": "Component Input",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Component Input (#61)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#2",
+          "name": "Component Output",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "Component Output (#2)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#227",
+          "name": "Text View",
+          "knime_type": "NativeNode",
+          "type_category": "view",
+          "annotation": null,
+          "path": "Text View (#227)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#55",
+          "name": "Single Selection Widget",
+          "knime_type": "NativeNode",
+          "type_category": "widget",
+          "annotation": null,
+          "path": "Single Selection Widget (#55)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#56",
+          "name": "CASE Switch Start",
+          "knime_type": "NativeNode",
+          "type_category": "flow_control",
+          "annotation": null,
+          "path": "CASE Switch Start (#56)",
+          "is_container": false,
+          "children": []
+        },
+        {
+          "id": "#49",
+          "name": "Full Report",
+          "knime_type": "SubNode",
+          "type_category": "other",
+          "annotation": "Full Report",
+          "path": "Component (#49)",
+          "is_container": true,
+          "children": [
+            {
+              "id": "#1",
+              "name": "Component Input",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Input (#1)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#2",
+              "name": "Component Output",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Output (#2)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#47",
+              "name": "String Widget",
+              "knime_type": "NativeNode",
+              "type_category": "widget",
+              "annotation": null,
+              "path": "String Widget (#47)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#49",
+              "name": "Date_Time Widget",
+              "knime_type": "NativeNode",
+              "type_category": "widget",
+              "annotation": null,
+              "path": "Date_Time Widget (#49)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#50",
+              "name": "Date_Time Widget",
+              "knime_type": "NativeNode",
+              "type_category": "widget",
+              "annotation": null,
+              "path": "Date_Time Widget (#50)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#51",
+              "name": "String Widget",
+              "knime_type": "NativeNode",
+              "type_category": "widget",
+              "annotation": null,
+              "path": "String Widget (#51)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#52",
+              "name": "Text View",
+              "knime_type": "NativeNode",
+              "type_category": "view",
+              "annotation": null,
+              "path": "Text View (#52)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#53",
+              "name": "Report Template Creator",
+              "knime_type": "NativeNode",
+              "type_category": "other",
+              "annotation": null,
+              "path": "Report Template Creator (#53)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#70",
+              "name": "Text View",
+              "knime_type": "NativeNode",
+              "type_category": "view",
+              "annotation": null,
+              "path": "Text View (#70)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#72",
+              "name": "Create Temp Folder",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Create Temp Folder (#72)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#73",
+              "name": "File Download Widget",
+              "knime_type": "NativeNode",
+              "type_category": "widget",
+              "annotation": null,
+              "path": "File Download Widget (#73)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#74",
+              "name": "Report PDF Writer",
+              "knime_type": "NativeNode",
+              "type_category": "writer",
+              "annotation": null,
+              "path": "Report PDF Writer (#74)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#43",
+              "name": "Refresh Button Widget",
+              "knime_type": "NativeNode",
+              "type_category": "widget",
+              "annotation": null,
+              "path": "Refresh Button Widget (#43)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#77",
+              "name": "Component",
+              "knime_type": "SubNode",
+              "type_category": "other",
+              "annotation": null,
+              "path": "Component (#77)",
+              "is_container": true,
+              "children": [
+                {
+                  "id": "#1",
+                  "name": "Component Input",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Input (#1)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#2",
+                  "name": "Component Output",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Output (#2)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#35",
+                  "name": "Table View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Table View (#35)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#39",
+                  "name": "Pie Chart",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Pie Chart (#39)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#40",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#40)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#58",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#58)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#59",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#59)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#60",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#60)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#61",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#61)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#62",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#62)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#67",
+                  "name": "Statistics View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Statistics View (#67)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#74",
+                  "name": "Variable Expression",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Variable Expression (#74)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#75",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#75)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#76",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#76)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#77",
+                  "name": "Row Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Row Filter (#77)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#66",
+                  "name": "Date and time format",
+                  "knime_type": "SubNode",
+                  "type_category": "manipulation",
+                  "annotation": "Date and time format",
+                  "path": "Component (#66)",
+                  "is_container": true,
+                  "children": [
+                    {
+                      "id": "#66",
+                      "name": "Component Input",
+                      "knime_type": "NativeNode",
+                      "type_category": "flow_control",
+                      "annotation": null,
+                      "path": "Component Input (#66)",
+                      "is_container": false,
+                      "children": []
+                    },
+                    {
+                      "id": "#2",
+                      "name": "Component Output",
+                      "knime_type": "NativeNode",
+                      "type_category": "flow_control",
+                      "annotation": null,
+                      "path": "Component Output (#2)",
+                      "is_container": false,
+                      "children": []
+                    },
+                    {
+                      "id": "#56",
+                      "name": "Date_Time Configuration",
+                      "knime_type": "NativeNode",
+                      "type_category": "manipulation",
+                      "annotation": null,
+                      "path": "Date_Time Configuration (#56)",
+                      "is_container": false,
+                      "children": []
+                    },
+                    {
+                      "id": "#57",
+                      "name": "Date_Time Configuration",
+                      "knime_type": "NativeNode",
+                      "type_category": "manipulation",
+                      "annotation": null,
+                      "path": "Date_Time Configuration (#57)",
+                      "is_container": false,
+                      "children": []
+                    },
+                    {
+                      "id": "#58",
+                      "name": "Merge Variables",
+                      "knime_type": "NativeNode",
+                      "type_category": "flow_control",
+                      "annotation": null,
+                      "path": "Merge Variables (#58)",
+                      "is_container": false,
+                      "children": []
+                    },
+                    {
+                      "id": "#59",
+                      "name": "Variable to Table Row",
+                      "knime_type": "NativeNode",
+                      "type_category": "flow_control",
+                      "annotation": null,
+                      "path": "Variable to Table Row (#59)",
+                      "is_container": false,
+                      "children": []
+                    },
+                    {
+                      "id": "#60",
+                      "name": "Expression",
+                      "knime_type": "NativeNode",
+                      "type_category": "manipulation",
+                      "annotation": null,
+                      "path": "Expression (#60)",
+                      "is_container": false,
+                      "children": []
+                    },
+                    {
+                      "id": "#61",
+                      "name": "String to Date_Time",
+                      "knime_type": "NativeNode",
+                      "type_category": "manipulation",
+                      "annotation": null,
+                      "path": "String to Date_Time (#61)",
+                      "is_container": false,
+                      "children": []
+                    },
+                    {
+                      "id": "#62",
+                      "name": "String to Date_Time",
+                      "knime_type": "NativeNode",
+                      "type_category": "manipulation",
+                      "annotation": null,
+                      "path": "String to Date_Time (#62)",
+                      "is_container": false,
+                      "children": []
+                    },
+                    {
+                      "id": "#63",
+                      "name": "Date_Time Format Manager",
+                      "knime_type": "NativeNode",
+                      "type_category": "manipulation",
+                      "annotation": null,
+                      "path": "Date_Time Format Manager (#63)",
+                      "is_container": false,
+                      "children": []
+                    },
+                    {
+                      "id": "#64",
+                      "name": "Table Row to Variable",
+                      "knime_type": "NativeNode",
+                      "type_category": "flow_control",
+                      "annotation": null,
+                      "path": "Table Row to Variable (#64)",
+                      "is_container": false,
+                      "children": []
+                    },
+                    {
+                      "id": "#65",
+                      "name": "Date_Time to String",
+                      "knime_type": "NativeNode",
+                      "type_category": "manipulation",
+                      "annotation": null,
+                      "path": "Date_Time to String (#65)",
+                      "is_container": false,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "#60",
+          "name": "Current execution",
+          "knime_type": "SubNode",
+          "type_category": "other",
+          "annotation": "Current execution",
+          "path": "Component (#60)",
+          "is_container": true,
+          "children": [
+            {
+              "id": "#61",
+              "name": "Component Input",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Input (#61)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#2",
+              "name": "Component Output",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Output (#2)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#58",
+              "name": "Excel Writer",
+              "knime_type": "NativeNode",
+              "type_category": "writer",
+              "annotation": null,
+              "path": "Excel Writer (#58)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#59",
+              "name": "File Download Widget",
+              "knime_type": "NativeNode",
+              "type_category": "widget",
+              "annotation": null,
+              "path": "File Download Widget (#59)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#60",
+              "name": "Table View",
+              "knime_type": "NativeNode",
+              "type_category": "view",
+              "annotation": null,
+              "path": "Table View (#60)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#63",
+              "name": "Nominal Row Filter Widget",
+              "knime_type": "NativeNode",
+              "type_category": "widget",
+              "annotation": null,
+              "path": "Nominal Row Filter Widget (#63)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#65",
+              "name": "Domain Calculator",
+              "knime_type": "NativeNode",
+              "type_category": "manipulation",
+              "annotation": null,
+              "path": "Domain Calculator (#65)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#72",
+              "name": "Create Temp Folder",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Create Temp Folder (#72)",
+              "is_container": false,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "#75",
+          "name": "Send exception",
+          "knime_type": "SubNode",
+          "type_category": "other",
+          "annotation": "Send exception",
+          "path": "Component (#75)",
+          "is_container": true,
+          "children": [
+            {
+              "id": "#1",
+              "name": "Component Input",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Input (#1)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#2",
+              "name": "Component Output",
+              "knime_type": "NativeNode",
+              "type_category": "flow_control",
+              "annotation": null,
+              "path": "Component Output (#2)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#4",
+              "name": "Nominal Row Filter Widget",
+              "knime_type": "NativeNode",
+              "type_category": "widget",
+              "annotation": null,
+              "path": "Nominal Row Filter Widget (#4)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#5",
+              "name": "Table View",
+              "knime_type": "NativeNode",
+              "type_category": "view",
+              "annotation": null,
+              "path": "Table View (#5)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#74",
+              "name": "Text View",
+              "knime_type": "NativeNode",
+              "type_category": "view",
+              "annotation": null,
+              "path": "Text View (#74)",
+              "is_container": false,
+              "children": []
+            },
+            {
+              "id": "#75",
+              "name": "Email",
+              "knime_type": "SubNode",
+              "type_category": "other",
+              "annotation": "Email",
+              "path": "Component (#75)",
+              "is_container": true,
+              "children": [
+                {
+                  "id": "#61",
+                  "name": "Component Input",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Input (#61)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#2",
+                  "name": "Component Output",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Component Output (#2)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#17",
+                  "name": "Table to HTML String",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Table to HTML String (#17)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#18",
+                  "name": "Column Filter",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Column Filter (#18)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#19",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#19)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#20",
+                  "name": "Expression",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Expression (#20)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#21",
+                  "name": "Table Row to Variable",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Table Row to Variable (#21)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#35",
+                  "name": "Value Selection Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Value Selection Widget (#35)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#37",
+                  "name": "String Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "String Widget (#37)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#50",
+                  "name": "Table Creator",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Table Creator (#50)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#51",
+                  "name": "Refresh Button Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Refresh Button Widget (#51)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#55",
+                  "name": "Date_Time Format Manager",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Date_Time Format Manager (#55)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#56",
+                  "name": "Date_Time to String",
+                  "knime_type": "NativeNode",
+                  "type_category": "manipulation",
+                  "annotation": null,
+                  "path": "Date_Time to String (#56)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#58",
+                  "name": "Value Selection Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "Value Selection Widget (#58)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#59",
+                  "name": "Text View",
+                  "knime_type": "NativeNode",
+                  "type_category": "view",
+                  "annotation": null,
+                  "path": "Text View (#59)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#62",
+                  "name": "String Widget",
+                  "knime_type": "NativeNode",
+                  "type_category": "widget",
+                  "annotation": null,
+                  "path": "String Widget (#62)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#63",
+                  "name": "Try (Variable Ports)",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Try _Variable Ports_ (#63)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#64",
+                  "name": "Catch Errors (Var Ports)",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Catch Errors _Var Ports_ (#64)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#65",
+                  "name": "Variable Creator",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Variable Creator (#65)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#66",
+                  "name": "Active Branch Inverter",
+                  "knime_type": "NativeNode",
+                  "type_category": "flow_control",
+                  "annotation": null,
+                  "path": "Active Branch Inverter (#66)",
+                  "is_container": false,
+                  "children": []
+                },
+                {
+                  "id": "#68",
+                  "name": "Send Email",
+                  "knime_type": "NativeNode",
+                  "type_category": "other",
+                  "annotation": null,
+                  "path": "Send Email (#68)",
+                  "is_container": false,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

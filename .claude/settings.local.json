@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(for f in \"C:/ai-workspace/knime-audit-workflow/workflow/Data Validat \\(#232\\)/Component \\(#214\\)/Date_ Fields \\(#166\\)/workflow.knime\" \"C:/ai-workspace/knime-audit-workflow/workflow/Data Validat \\(#232\\)/Component \\(#214\\)/date_field_s \\(#202\\)/workflow.knime\" \"C:/ai-workspace/knime-audit-workflow/workflow/Data Validat \\(#232\\)/Component \\(#215\\)/missing_fiel \\(#169\\)/workflow.knime\" \"C:/ai-workspace/knime-audit-workflow/workflow/Data Validat \\(#232\\)/Component \\(#215\\)/missing_valu \\(#196\\)/workflow.knime\" \"C:/ai-workspace/knime-audit-workflow/workflow/Data Validat \\(#232\\)/Component \\(#216\\)/BoundaryRang \\(#183\\)/workflow.knime\" \"C:/ai-workspace/knime-audit-workflow/workflow/Data Validat \\(#232\\)/Component \\(#216\\)/boundary_the \\(#195\\)/workflow.knime\" \"C:/ai-workspace/knime-audit-workflow/workflow/Data Validat \\(#232\\)/Component \\(#217\\)/BoundaryRang \\(#210\\)/workflow.knime\" \"C:/ai-workspace/knime-audit-workflow/workflow/Data Validat \\(#232\\)/Component \\(#217\\)/boundary_the \\(#211\\)/workflow.knime\")",
+      "Bash(do echo \"=== FILE: $f ===\")",
+      "Bash(python3:*)",
+      "Bash(done)",
+      "Bash(node:*)",
+      "Bash(powershell -Command:*)",
+      "Bash(python:*)",
+      "Bash(if not exist \"C:\\\\ai-workspace\\\\knime-audit-workflow\\\\output\" mkdir \"C:\\\\ai-workspace\\\\knime-audit-workflow\\\\output\")"
+    ]
+  }
+}

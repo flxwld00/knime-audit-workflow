@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component-metadata content-type="text/html" xmlns="http://www.knime.org/core/node/workflow/metadata/v1.0">
+    <last-modified>2025-09-26T12:28:53.911+02:00</last-modified>
+    <description/>
+    <component-type>Manipulator</component-type>
+    <icon>iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAE7ElEQVR4Xu2dv6sdRRTHJxqUFIFUIthEQtIGsbEMsRK0VRsRm6RIF1GxSPIgsbQV9a+ws1FfEEvBzoBiqoiFVqnE3+eTfcueOXvfe3nx7syZ2fOBLyFv5u6cH3fv7sye3U0pCIQTohdFH4g+E30v+lP070OIfvTnc3ye7bC94Ig8Lboqui36Pc0D/X/E9m6nYfuME+zDcdFros9Ff6V5IJcQ4zAe4zJ+IDwhuiy6m+YB26RfRF+JPhLdEL0velOJ//N32ulHf7uNTWJ87MCeVXJM9Jbo5zQPjtZ3og9FL4tOPvjk0eFzfJ7tsD07hhb2YBf2rYbzom/SPBijfhRdF53e679tTqdh+4xjxx6FfdjZNY+n4Wxnv7OkL9NwJlQSxmNcawvCTuzF7u54RvR1mjuNvhC9MHWtAuNjh7UNYTf2d8NF0a9p7ug90auqnwewB7usrdiPH82Dg5vmEp+kRz9ILw12YZ+1GT+8fYGOxBXR3yl36r7odd3JMdiJvdp+/MGv5sBo+w37QXROd2oA7MVu60tTSWG3tnvGt6KndKeGwG7st3tKEz9fHPjsMWM3+T1ePCzYjx/aL/x0faDn1NCeTfHNaj0ZI/hh9xT8dXlKzOTJzjOYCbf6M7Uf+GNn+PjtbvJ4K+VGcnZyNuvRD/hlz77w3w2s+djlkFZObR8V/NP+4r+LtS9WRe1C4adZj37BT+03cai+SsxStTaKZYdeDuKHgZ92mYV4VOPJNDeoiXPzLYK/9gtJXKrAFTZtDKula8SuEhOX4nAN+qeUG1J7Cb0W+K3jQFyKX6OnMEAbwUWeNWMvchGfolCtoQ1wvYRQAPzX8SA+xaCeSc87WA0N8lVh4lOs7osiM/1tuJY3rxbioONCnIqwm6ZB/xE9mzevFuJAPMbYEKfFoTZWL69T5xRM6Lov4rR4LTFlM3q3pPgsmCAeOj6LlzXdTPmAVAQGE8RDx4d4LQql/eNg/F6eyptXD/HQxxHitSh30jQYdbDBHF2vTLwW5Y80DUZ1eTCHuIwxIl6LLqPo38ePTVswQFx0nM7kzdtFD7STNwV77KQ8Ts9nrVtGD/S2aQsGiIuO04WsdcvogS6ZtmCAuOg4vZI3bxc90BumLRggLjpOi15FjT3kcKrtIXEM2Uy1Y8hO3hTssZPyOBU7y4p5yGaKzkNipn44RWfqsZZ1OEXXsmK192CKr/bG9ZCDKX49JK4YHkzxK4ZxTf1gil9Th900DRpVJxNVqk4g6rI2U60uKyoXN1OtchGitjenam0vRPV7TvXq97g/ZMLF/SEQd1ANuLiDCuIeQ2f3GELchZv7X/UuXIj71CcRh+r3qUM8ycHRkxxGbqXcwHjWSWXiaUAOiedlOSSeKOeQNTxzEb2rO3mn96eSot9Ez01d/dPjc3utmksKP1/2mIJafbI1P1Mkoemk9Pbsd4LffFI4NbTzlFEtvh2hi6Qweerp/SFdJAV6esNON0lhVZSl6h7eQdVNUqCXt7R1lRTgGnTr7zHsLikj1DO1+qbPbpMy0uK7cLtPiuWxNJwpMXe4IHopDccP/uX//J12+tVidUlpgUiKQyIpDomkOCSS4pBIikMiKQ6JpDgkkuKQSIpDIikOiaQ4JJLikEiKQyIpDomkOCSS4pBIikM2JeW9rEdQHJ2UG6YtqARJecf+MXDEfwFq84jauvGoAAAAAElFTkSuQmCC</icon>
+    <in-ports>
+        <port name="Port 1">No description available</port>
+    </in-ports>
+    <out-ports>
+        <port name="Port 1">No description available</port>
+    </out-ports>
+</component-metadata>

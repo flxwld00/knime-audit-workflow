@@ -1,0 +1,23 @@
+{
+    "schema": {
+        "type": "object",
+        "properties": {
+            "file-download-61:49:73": {
+                "type": "string",
+                "format": "binary"
+            },
+            "file-download-61:60:59": {
+                "type": "string",
+                "format": "binary"
+            }
+        }
+    },
+    "encoding": {
+        "file-download-61:49:73": {
+            "contentType": "application/octet-stream"
+        },
+        "file-download-61:60:59": {
+            "contentType": "application/octet-stream"
+        }
+    }
+}

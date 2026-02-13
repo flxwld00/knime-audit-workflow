@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.knime.org/2008/09/XMLConfig http://www.knime.org/XMLConfig_2008_09.xsd" key="settings.xml">
+    <entry key="node_file" type="xstring" value="settings.xml"/>
+    <config key="flow_stack"/>
+    <config key="internal_node_subsettings">
+        <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
+    </config>
+    <config key="model">
+        <entry key="scriptImports" type="xstring" value="// Your custom imports:%%00010"/>
+        <entry key="scriptFields" type="xstring" value="// Your custom variables:%%00010"/>
+        <entry key="scriptBody" type="xstring" value="// Enter your code here:%%00010// Inputs from KNIME:%%00010// v_currentColumnName (String) - flow variable%%00010// c_col (String) - column value as String (toString())%%00010String colName = v_currentColumnName;%%00010String raw = (c_col == null) ? &quot;&quot; : c_col.trim();%%00010%%00010boolean ok = false;%%00010String reason = &quot;&quot;;%%00010%%00010// 1) normalize digits only%%00010String val = raw%%00010    .replace('٠','0').replace('١','1').replace('٢','2').replace('٣','3')%%00010    .replace('٤','4').replace('٥','5').replace('٦','6').replace('٧','7')%%00010    .replace('٨','8').replace('٩','9')%%00010    .replace('۰','0').replace('۱','1').replace('۲','2').replace('۳','3')%%00010    .replace('۴','4').replace('۵','5').replace('۶','6').replace('۷','7')%%00010    .replace('۸','8').replace('۹','9')%%00010    .trim();%%00010%%00010// 2) drop time part if present (e.g., 2010-12-01T08:26 or 2010-12-01 08:26)%%00010int tIdx = val.indexOf('T');%%00010if (tIdx &gt;= 0) val = val.substring(0, tIdx);%%00010int spIdx = val.indexOf(' ');%%00010if (spIdx &gt;= 0) val = val.substring(0, spIdx);%%00010%%00010// 3) get the chosen DATE format (not the &quot;done&quot; widget)%%00010String fmt = (v_user_date_format == null) ? &quot;&quot; : v_user_date_format.trim();%%00010%%00010// 4) strict regex for dd/MM/yyyy, MM/dd/yyyy, yyyy-MM-dd, etc.%%00010String regex = &quot;&quot;;%%00010if (!fmt.isEmpty()) {%%00010    regex = fmt%%00010        .replace(&quot;dd&quot;, &quot;\\d{2}&quot;)%%00010        .replace(&quot;MM&quot;, &quot;\\d{2}&quot;)%%00010        .replace(&quot;yyyy&quot;, &quot;\\d{4}&quot;)%%00010        .replace(&quot;-&quot;, &quot;\\-&quot;)%%00010        .replace(&quot;.&quot;, &quot;\\.&quot;);%%00010}%%00010%%00010// 5) validate%%00010if (fmt.isEmpty()) {%%00010    reason = &quot;Missing_selected_format&quot;;%%00010} else if (val.isEmpty()) {%%00010    reason = &quot;Blank&quot;;%%00010} else if (!val.matches(&quot;^&quot; + regex + &quot;$&quot;)) {%%00010    reason = &quot;Wrong_format please use &quot; + fmt;%%00010} else {%%00010    java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat(fmt);%%00010    sdf.setLenient(false);%%00010    try {%%00010        sdf.parse(val);            // rejects 31/02/2025 etc.%%00010        ok = true;%%00010    } catch (java.text.ParseException e) {%%00010        reason = &quot;Invalid_calendar_date&quot;;%%00010    }%%00010}%%00010%%00010// outputs%%00010out_colName   = colName;%%00010out_value     = raw;%%00010out_dateValid = ok ? &quot;Valid&quot; : &quot;Invalid&quot;;%%00010out_reason    = ok ? &quot;&quot; : reason;%%00010%%00010"/>
+        <config key="jarFiles">
+            <entry key="array-size" type="xint" value="0"/>
+        </config>
+        <config key="outCols">
+            <entry key="array-size" type="xint" value="4"/>
+            <config key="0">
+                <entry key="Name" type="xstring" value="ColName"/>
+                <entry key="JavaName" type="xstring" value="out_colName"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+            <config key="1">
+                <entry key="Name" type="xstring" value="value"/>
+                <entry key="JavaName" type="xstring" value="out_value"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+            <config key="2">
+                <entry key="Name" type="xstring" value="dateValid"/>
+                <entry key="JavaName" type="xstring" value="out_dateValid"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+            <config key="3">
+                <entry key="Name" type="xstring" value="reason"/>
+                <entry key="JavaName" type="xstring" value="out_reason"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+        </config>
+        <config key="outVars">
+            <entry key="array-size" type="xint" value="0"/>
+        </config>
+        <config key="inCols">
+            <entry key="array-size" type="xint" value="1"/>
+            <config key="0">
+                <entry key="Name" type="xstring" value="col"/>
+                <entry key="JavaName" type="xstring" value="c_col"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.time.localdatetime.LocalDateTimeCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.convert.java.SimpleDataCellToJavaConverterFactory(DataValue,class java.lang.String,String (toString()))"/>
+            </config>
+        </config>
+        <config key="inVars">
+            <entry key="array-size" type="xint" value="3"/>
+            <config key="0">
+                <entry key="Name" type="xstring" value="currentColumnName"/>
+                <entry key="JavaName" type="xstring" value="v_currentColumnName"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <entry key="Type" type="xstring" value="STRING"/>
+            </config>
+            <config key="1">
+                <entry key="Name" type="xstring" value="date_selection_flow"/>
+                <entry key="JavaName" type="xstring" value="v_date_selection_flow"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <entry key="Type" type="xstring" value="STRING"/>
+            </config>
+            <config key="2">
+                <entry key="Name" type="xstring" value="user_date_format"/>
+                <entry key="JavaName" type="xstring" value="v_user_date_format"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <entry key="Type" type="xstring" value="STRING"/>
+            </config>
+        </config>
+        <entry key="version" type="xstring" value="version 1.x"/>
+        <entry key="templateUUID" type="xstring" isnull="true" value=""/>
+        <entry key="runOnExecute" type="xboolean" value="false"/>
+        <config key="bundles">
+            <entry key="array-size" type="xint" value="0"/>
+        </config>
+    </config>
+    <config key="nodeAnnotation">
+        <entry key="text" type="xstring" value="Validates each date value against the auditor-selected date format. For each row, it normalizes digit characters, strips any time components, constructs a format-specific pattern, and verifies both the format structure and calendar validity. Produces four output fields: the column name, the original value, a &quot;Valid&quot; or &quot;Invalid&quot; status, and a reason code such as &quot;Blank,&quot; &quot;Wrong_format,&quot; or &quot;Invalid_calendar_date&quot; for failed entries."/>
+        <entry key="contentType" type="xstring" value="text/plain"/>
+        <entry key="bgcolor" type="xint" value="16777215"/>
+        <entry key="x-coordinate" type="xint" value="0"/>
+        <entry key="y-coordinate" type="xint" value="0"/>
+        <entry key="width" type="xint" value="0"/>
+        <entry key="height" type="xint" value="0"/>
+        <entry key="alignment" type="xstring" value="CENTER"/>
+        <entry key="borderSize" type="xint" value="0"/>
+        <entry key="borderColor" type="xint" value="0"/>
+        <entry key="defFontSize" type="xint" value="-1"/>
+        <entry key="annotation-version" type="xint" value="20230412"/>
+        <config key="styles"/>
+    </config>
+    <entry key="customDescription" type="xstring" isnull="true" value=""/>
+    <entry key="state" type="xstring" value="IDLE"/>
+    <entry key="factory" type="xstring" value="org.knime.base.node.jsnippet.JavaSnippetNodeFactory"/>
+    <entry key="node-name" type="xstring" value="Java Snippet"/>
+    <entry key="node-bundle-name" type="xstring" value="KNIME Java Snippet Nodes"/>
+    <entry key="node-bundle-symbolic-name" type="xstring" value="org.knime.jsnippets"/>
+    <entry key="node-bundle-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-bundle-version" type="xstring" value="5.7.0.v202508211821"/>
+    <entry key="node-feature-name" type="xstring" value="KNIME Javasnippet"/>
+    <entry key="node-feature-symbolic-name" type="xstring" value="org.knime.features.javasnippet.feature.group"/>
+    <entry key="node-feature-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-feature-version" type="xstring" value="5.7.0.v202508211821"/>
+    <config key="factory_settings"/>
+    <entry key="name" type="xstring" value="Java Snippet"/>
+    <entry key="hasContent" type="xboolean" value="false"/>
+    <entry key="isInactive" type="xboolean" value="false"/>
+    <config key="ports">
+        <config key="port_1">
+            <entry key="index" type="xint" value="1"/>
+            <entry key="port_dir_location" type="xstring" isnull="true" value=""/>
+        </config>
+    </config>
+    <config key="filestores">
+        <entry key="file_store_location" type="xstring" isnull="true" value=""/>
+        <entry key="file_store_id" type="xstring" isnull="true" value=""/>
+    </config>
+</config>

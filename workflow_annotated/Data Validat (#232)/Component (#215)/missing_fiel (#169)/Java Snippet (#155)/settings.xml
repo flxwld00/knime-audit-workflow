@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.knime.org/2008/09/XMLConfig http://www.knime.org/XMLConfig_2008_09.xsd" key="settings.xml">
+    <entry key="node_file" type="xstring" value="settings.xml"/>
+    <config key="flow_stack"/>
+    <config key="internal_node_subsettings">
+        <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
+    </config>
+    <config key="model">
+        <entry key="scriptImports" type="xstring" value="// Your custom imports:%%00010"/>
+        <entry key="scriptFields" type="xstring" value="// Your custom variables:%%00010"/>
+        <entry key="scriptBody" type="xstring" value="// Enter your code here:%%00010// INPUTS:%%00010//   c_col (String, toString())  -&gt; the cell value%%00010//   v_currentColumnName (String)-&gt; the column name from the loop%%00010%%00010String colName = v_currentColumnName;%%00010String raw = (c_col == null) ? &quot;&quot; : c_col.trim();%%00010%%00010// Emit the basics%%00010out_colName = colName;%%00010out_value   = raw;%%00010%%00010// Defaults%%00010String reason = &quot;&quot;;%%00010String isMissing = &quot;No&quot;;%%00010%%00010// --- Define what counts as &quot;missing&quot; ---%%00010// Empty/whitespace, or common NA tokens. Add more tokens if you need.%%00010boolean missing =%%00010    raw.isEmpty() ||%%00010    raw.equalsIgnoreCase(&quot;NA&quot;) ||%%00010    raw.equalsIgnoreCase(&quot;N/A&quot;) ||%%00010    raw.equalsIgnoreCase(&quot;NULL&quot;) ||%%00010    raw.equalsIgnoreCase(&quot;NONE&quot;);%%00010%%00010// If you want to catch &quot;only punctuation&quot; as missing, uncomment below:%%00010// missing = missing || raw.matches(&quot;^[\\p{Punct}\\s]+$&quot;);%%00010%%00010// If you want to treat &quot;0&quot; as present, leave as-is. For *numeric* critical fields that%%00010// shouldn't be zero, handle that as a **separate** business-rule check.%%00010%%00010if (missing) {%%00010    isMissing = &quot;Yes&quot;;%%00010    // Pick one reason to keep reports tidy%%00010    if (raw.isEmpty())                       reason = &quot;Blank&quot;;%%00010    else if (raw.equalsIgnoreCase(&quot;NA&quot;))     reason = &quot;NA&quot;;%%00010    else if (raw.equalsIgnoreCase(&quot;N/A&quot;))    reason = &quot;N/A&quot;;%%00010    else if (raw.equalsIgnoreCase(&quot;NULL&quot;))   reason = &quot;NULL&quot;;%%00010    else if (raw.equalsIgnoreCase(&quot;NONE&quot;))   reason = &quot;NONE&quot;;%%00010    else                                     reason = &quot;Missing_token&quot;;%%00010}%%00010%%00010// OUTPUTS%%00010out_isMissing = isMissing;%%00010%%00010out_out_reason    = isMissing.equals(&quot;Yes&quot;) ? reason : &quot;&quot;;%%00010%%00010%%00010%%00010%%00010%%00010%%00010%%00010"/>
+        <config key="jarFiles">
+            <entry key="array-size" type="xint" value="0"/>
+        </config>
+        <config key="outCols">
+            <entry key="array-size" type="xint" value="4"/>
+            <config key="0">
+                <entry key="Name" type="xstring" value="colName"/>
+                <entry key="JavaName" type="xstring" value="out_colName"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+            <config key="1">
+                <entry key="Name" type="xstring" value="value"/>
+                <entry key="JavaName" type="xstring" value="out_value"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+            <config key="2">
+                <entry key="Name" type="xstring" value="isMissing"/>
+                <entry key="JavaName" type="xstring" value="out_isMissing"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+            <config key="3">
+                <entry key="Name" type="xstring" value="reason"/>
+                <entry key="JavaName" type="xstring" value="out_out_reason"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+        </config>
+        <config key="outVars">
+            <entry key="array-size" type="xint" value="0"/>
+        </config>
+        <config key="inCols">
+            <entry key="array-size" type="xint" value="1"/>
+            <config key="0">
+                <entry key="Name" type="xstring" value="col"/>
+                <entry key="JavaName" type="xstring" value="c_col"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.DoubleCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.convert.java.SimpleDataCellToJavaConverterFactory(DataValue,class java.lang.String,String (toString()))"/>
+            </config>
+        </config>
+        <config key="inVars">
+            <entry key="array-size" type="xint" value="1"/>
+            <config key="0">
+                <entry key="Name" type="xstring" value="currentColumnName"/>
+                <entry key="JavaName" type="xstring" value="v_currentColumnName"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <entry key="Type" type="xstring" value="STRING"/>
+            </config>
+        </config>
+        <entry key="version" type="xstring" value="version 1.x"/>
+        <entry key="templateUUID" type="xstring" isnull="true" value=""/>
+        <entry key="runOnExecute" type="xboolean" value="false"/>
+        <config key="bundles">
+            <entry key="array-size" type="xint" value="0"/>
+        </config>
+    </config>
+    <config key="nodeAnnotation">
+        <entry key="text" type="xstring" value="Evaluates each cell value for missing data indicators. Checks for blank or whitespace-only values as well as common placeholder tokens including &quot;NA,&quot; &quot;N/A,&quot; &quot;NULL,&quot; and &quot;NONE&quot; (case-insensitive). Produces four output fields: the column name, the original value, a &quot;Yes&quot; or &quot;No&quot; missing indicator, and a specific reason code such as &quot;Blank,&quot; &quot;NA,&quot; &quot;N/A,&quot; &quot;NULL,&quot; or &quot;NONE&quot; for identified missing entries."/>
+        <entry key="contentType" type="xstring" value="text/plain"/>
+        <entry key="bgcolor" type="xint" value="16777215"/>
+        <entry key="x-coordinate" type="xint" value="0"/>
+        <entry key="y-coordinate" type="xint" value="0"/>
+        <entry key="width" type="xint" value="0"/>
+        <entry key="height" type="xint" value="0"/>
+        <entry key="alignment" type="xstring" value="CENTER"/>
+        <entry key="borderSize" type="xint" value="0"/>
+        <entry key="borderColor" type="xint" value="0"/>
+        <entry key="defFontSize" type="xint" value="-1"/>
+        <entry key="annotation-version" type="xint" value="20230412"/>
+        <config key="styles"/>
+    </config>
+    <entry key="customDescription" type="xstring" isnull="true" value=""/>
+    <entry key="state" type="xstring" value="IDLE"/>
+    <entry key="factory" type="xstring" value="org.knime.base.node.jsnippet.JavaSnippetNodeFactory"/>
+    <entry key="node-name" type="xstring" value="Java Snippet"/>
+    <entry key="node-bundle-name" type="xstring" value="KNIME Java Snippet Nodes"/>
+    <entry key="node-bundle-symbolic-name" type="xstring" value="org.knime.jsnippets"/>
+    <entry key="node-bundle-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-bundle-version" type="xstring" value="5.7.0.v202508211821"/>
+    <entry key="node-feature-name" type="xstring" value="KNIME Javasnippet"/>
+    <entry key="node-feature-symbolic-name" type="xstring" value="org.knime.features.javasnippet.feature.group"/>
+    <entry key="node-feature-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-feature-version" type="xstring" value="5.7.0.v202508211821"/>
+    <config key="factory_settings"/>
+    <entry key="name" type="xstring" value="Java Snippet"/>
+    <entry key="hasContent" type="xboolean" value="false"/>
+    <entry key="isInactive" type="xboolean" value="false"/>
+    <config key="ports">
+        <config key="port_1">
+            <entry key="index" type="xint" value="1"/>
+            <entry key="port_dir_location" type="xstring" isnull="true" value=""/>
+        </config>
+    </config>
+    <config key="filestores">
+        <entry key="file_store_location" type="xstring" isnull="true" value=""/>
+        <entry key="file_store_id" type="xstring" isnull="true" value=""/>
+    </config>
+</config>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.knime.org/2008/09/XMLConfig http://www.knime.org/XMLConfig_2008_09.xsd" key="settings.xml">
+    <entry key="node_file" type="xstring" value="settings.xml"/>
+    <config key="flow_stack"/>
+    <config key="internal_node_subsettings">
+        <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
+    </config>
+    <config key="model">
+        <entry key="scriptImports" type="xstring" value="// Your custom imports:%%00010"/>
+        <entry key="scriptFields" type="xstring" value="// Your custom variables:%%00010"/>
+        <entry key="scriptBody" type="xstring" value="// Enter your code here:%%00010// Column name (from loop) + cell value (as String)%%00010// Inputs:  v_currentColumnName (flow var), c_col (any type -&gt; as String)%%00010// Outputs: out_colName, out_value, out_CharValid, out_reason  (Strings)%%00010// KNIME Java Snippet — Char Valid Test%%00010// Inputs:  v_currentColumnName (Flow Var, String), c_col (Object/String)%%00010// Outputs: out_colName, out_value, out_CharValid, out_reason (Strings)%%00010%%00010// KNIME Java Snippet — Char Valid Test (no imports needed)%%00010// Inputs:  v_currentColumnName (Flow Var), c_col (Object/String)%%00010// Outputs: out_colName, out_value, out_CharValid, out_reason (all String)%%00010%%00010// ---- Setup ----%%00010String colName = v_currentColumnName;%%00010String raw     = (c_col == null) ? &quot;&quot; : String.valueOf(c_col);%%00010out_colName    = colName;%%00010%%00010// ---- Normalize spacing &amp; NFC (no repairs yet) ----%%00010String norm = raw.replace('\u00A0',' ');            // NBSP -&gt; space%%00010norm = norm.replaceAll(&quot;\\p{Zs}+&quot;, &quot; &quot;).trim();     // collapse spaces%%00010norm = java.text.Normalizer.normalize(norm, java.text.Normalizer.Form.NFC);%%00010%%00010boolean ok = true;%%00010String reason = &quot;&quot;;%%00010%%00010// ---- Detect mojibake BEFORE any replacements ----%%00010boolean bomMojibake  = norm.contains(&quot;ï»¿&quot;);                                // BOM shown as text%%00010boolean euroMojibake = norm.contains(&quot;â‚¬&quot;);                                // € garbled%%00010boolean quoteDashMJ  = norm.matches(&quot;.*(â€™|â€˜|â€œ|â€%%65533|â€“|â€”|â€¢|â€¦).*&quot;); // smart quotes/dashes, bullets%%00010boolean genericMJ    = norm.matches(&quot;.*(Ã.|Â.|â..|ðŸ.+).*&quot;);                // broad UTF-8→CP1252 garble / emoji mojibake%%00010%%00010if (!norm.isEmpty()) {%%00010    if (bomMojibake || euroMojibake || quoteDashMJ || genericMJ) {%%00010        ok = false; reason = &quot;Likely_UTF8_mojibake&quot;;%%00010    } else {%%00010        // ---- Non-printables (Cc, Cf, Zl, Zp, Cs, Co, Cn) ----%%00010        boolean hasNonPrintable = norm.codePoints().anyMatch(cp -&gt; {%%00010            int t = Character.getType(cp);%%00010            return t == Character.CONTROL%%00010                || t == Character.FORMAT%%00010                || t == Character.LINE_SEPARATOR%%00010                || t == Character.PARAGRAPH_SEPARATOR%%00010                || t == Character.SURROGATE%%00010                || t == Character.PRIVATE_USE%%00010                || t == Character.UNASSIGNED;%%00010        });%%00010%%00010        if (hasNonPrintable) {%%00010            ok = false; reason = &quot;Non_printable_char&quot;;%%00010        } else if (norm.indexOf('\uFFFD') &gt;= 0) {%%00010            ok = false; reason = &quot;Replacement_char_found&quot;;%%00010        } else if (norm.indexOf('\uFEFF') &gt;= 0) {%%00010            ok = false; reason = &quot;BOM_in_text&quot;;%%00010        } else {%%00010            // Allow printable sets; disallow Misc Symbols (So) -&gt; emojis/pictographs%%00010            boolean allowed = norm.matches(&quot;^[\\p{L}\\p{M}\\p{N}\\p{P}\\p{Zs}\\p{Sc}\\p{Sm}\\p{Sk}]*$&quot;);%%00010            if (!allowed) { ok = false; reason = &quot;Disallowed_symbol_or_emoji&quot;; }%%00010        }%%00010    }%%00010}%%00010%%00010// ---- Preview value (repair only for display when mojibake) ----%%00010String shown = norm;%%00010if (&quot;Likely_UTF8_mojibake&quot;.equals(reason)) {%%00010    try {%%00010        shown = new String(%%00010            norm.getBytes(java.nio.charset.StandardCharsets.ISO_8859_1),%%00010            java.nio.charset.StandardCharsets.UTF_8%%00010        );%%00010    } catch (Exception e) { /* keep norm */ }%%00010}%%00010%%00010// ---- Outputs ----%%00010out_value     = shown;                      // normalized (and repaired if mojibake) for reviewer%%00010out_CharValid = ok ? &quot;Valid&quot; : &quot;Invalid&quot;;%%00010out_reason    = ok ? &quot;&quot; : reason;%%00010%%00010%%00010"/>
+        <config key="jarFiles">
+            <entry key="array-size" type="xint" value="0"/>
+        </config>
+        <config key="outCols">
+            <entry key="array-size" type="xint" value="4"/>
+            <config key="0">
+                <entry key="Name" type="xstring" value="colName"/>
+                <entry key="JavaName" type="xstring" value="out_colName"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+            <config key="1">
+                <entry key="Name" type="xstring" value="value"/>
+                <entry key="JavaName" type="xstring" value="out_value"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+            <config key="2">
+                <entry key="Name" type="xstring" value="CharValid"/>
+                <entry key="JavaName" type="xstring" value="out_CharValid"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+            <config key="3">
+                <entry key="Name" type="xstring" value="reason"/>
+                <entry key="JavaName" type="xstring" value="out_reason"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+        </config>
+        <config key="outVars">
+            <entry key="array-size" type="xint" value="0"/>
+        </config>
+        <config key="inCols">
+            <entry key="array-size" type="xint" value="1"/>
+            <config key="0">
+                <entry key="Name" type="xstring" value="col"/>
+                <entry key="JavaName" type="xstring" value="c_col"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.convert.java.SimpleDataCellToJavaConverterFactory(StringValue,class java.lang.String,String)"/>
+            </config>
+        </config>
+        <config key="inVars">
+            <entry key="array-size" type="xint" value="1"/>
+            <config key="0">
+                <entry key="Name" type="xstring" value="currentColumnName"/>
+                <entry key="JavaName" type="xstring" value="v_currentColumnName"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <entry key="Type" type="xstring" value="STRING"/>
+            </config>
+        </config>
+        <entry key="version" type="xstring" value="version 1.x"/>
+        <entry key="templateUUID" type="xstring" isnull="true" value=""/>
+        <entry key="runOnExecute" type="xboolean" value="false"/>
+        <config key="bundles">
+            <entry key="array-size" type="xint" value="0"/>
+        </config>
+    </config>
+    <config key="nodeAnnotation">
+        <entry key="text" type="xstring" value="Applies comprehensive character validation logic to each cell value in the current column. For each value, it normalizes whitespace and Unicode encoding, then checks for UTF-8 mojibake patterns (garbled text from encoding mismatches such as misread byte-order marks, garbled Euro signs, or corrupted smart quotes and dashes), non-printable control characters, Unicode replacement characters, embedded byte-order marks, and disallowed symbols or emoji..."/>
+        <entry key="contentType" type="xstring" value="text/plain"/>
+        <entry key="bgcolor" type="xint" value="16777215"/>
+        <entry key="x-coordinate" type="xint" value="0"/>
+        <entry key="y-coordinate" type="xint" value="0"/>
+        <entry key="width" type="xint" value="0"/>
+        <entry key="height" type="xint" value="0"/>
+        <entry key="alignment" type="xstring" value="CENTER"/>
+        <entry key="borderSize" type="xint" value="0"/>
+        <entry key="borderColor" type="xint" value="0"/>
+        <entry key="defFontSize" type="xint" value="-1"/>
+        <entry key="annotation-version" type="xint" value="20230412"/>
+        <config key="styles"/>
+    </config>
+    <entry key="customDescription" type="xstring" isnull="true" value=""/>
+    <entry key="state" type="xstring" value="IDLE"/>
+    <entry key="factory" type="xstring" value="org.knime.base.node.jsnippet.JavaSnippetNodeFactory"/>
+    <entry key="node-name" type="xstring" value="Java Snippet"/>
+    <entry key="node-bundle-name" type="xstring" value="KNIME Java Snippet Nodes"/>
+    <entry key="node-bundle-symbolic-name" type="xstring" value="org.knime.jsnippets"/>
+    <entry key="node-bundle-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-bundle-version" type="xstring" value="5.7.0.v202508211821"/>
+    <entry key="node-feature-name" type="xstring" value="KNIME Javasnippet"/>
+    <entry key="node-feature-symbolic-name" type="xstring" value="org.knime.features.javasnippet.feature.group"/>
+    <entry key="node-feature-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-feature-version" type="xstring" value="5.7.0.v202508211821"/>
+    <config key="factory_settings"/>
+    <entry key="name" type="xstring" value="Java Snippet"/>
+    <entry key="hasContent" type="xboolean" value="false"/>
+    <entry key="isInactive" type="xboolean" value="false"/>
+    <config key="ports">
+        <config key="port_1">
+            <entry key="index" type="xint" value="1"/>
+            <entry key="port_dir_location" type="xstring" isnull="true" value=""/>
+        </config>
+    </config>
+    <config key="filestores">
+        <entry key="file_store_location" type="xstring" isnull="true" value=""/>
+        <entry key="file_store_id" type="xstring" isnull="true" value=""/>
+    </config>
+</config>

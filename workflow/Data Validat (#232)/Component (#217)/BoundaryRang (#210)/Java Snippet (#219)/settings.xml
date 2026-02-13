@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.knime.org/2008/09/XMLConfig http://www.knime.org/XMLConfig_2008_09.xsd" key="settings.xml">
+    <entry key="node_file" type="xstring" value="settings.xml"/>
+    <config key="flow_stack"/>
+    <config key="internal_node_subsettings">
+        <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
+    </config>
+    <config key="model">
+        <entry key="scriptImports" type="xstring" value="// Your custom imports:%%00010"/>
+        <entry key="scriptFields" type="xstring" value="// Your custom variables:%%00010"/>
+        <entry key="scriptBody" type="xstring" value="// Date validation + inclusive range check with Boolean out_isInRange.%%00010// Inputs:  c_col (String), v_user_date_format (String), v_date_range_check_start (String), v_date_range_check_end (String)%%00010// Outputs: out_isDateValid (String), out_isInRange (Boolean), out_reason (String), value (String)%%00010%%00010String raw      = (c_col == null) ? &quot;&quot; : c_col.trim();%%00010String fmt      = (v_user_date_format == null) ? &quot;&quot; : v_user_date_format.trim();%%00010String startStr = (v_date_range_check_start == null) ? &quot;&quot; : v_date_range_check_start.trim();%%00010String endStr   = (v_date_range_check_end == null)   ? &quot;&quot; : v_date_range_check_end.trim();%%00010%%00010out_isDateValid = &quot;Invalid&quot;;%%00010out_isInRange   = false;     // stays false if invalid date; becomes true/false after range check%%00010out_reason      = &quot;&quot;;%%00010%%00010%%00010// Treat blanks/NA as invalid here (remove if your Missing test handles them)%%00010boolean isMissing = raw.isEmpty()%%00010                 || raw.equalsIgnoreCase(&quot;NA&quot;)%%00010                 || raw.equalsIgnoreCase(&quot;N/A&quot;)%%00010                 || raw.equalsIgnoreCase(&quot;NULL&quot;)%%00010                 || raw.equalsIgnoreCase(&quot;NONE&quot;);%%00010if (fmt.isEmpty()) { out_reason = &quot;Missing_selected_format&quot;; return; }%%00010if (isMissing)     { out_reason = &quot;Blank_or_NA&quot;; return; }%%00010%%00010// --- Quick structure check to separate &quot;wrong format&quot; vs &quot;bad calendar date&quot;%%00010String rx = fmt.replace(&quot;dd&quot;,&quot;\\d{2}&quot;)%%00010               .replace(&quot;MM&quot;,&quot;\\d{2}&quot;)%%00010               .replace(&quot;yyyy&quot;,&quot;\\d{4}&quot;)%%00010               .replace(&quot;-&quot;, &quot;\\-&quot;).replace(&quot;.&quot;, &quot;\\.&quot;).replace(&quot;/&quot;, &quot;\\/&quot;);%%00010if (!raw.matches(&quot;^&quot; + rx + &quot;$&quot;)) {%%00010    out_reason = &quot;Not_in_format(&quot; + fmt + &quot;)&quot;;%%00010    return;%%00010}%%00010%%00010// --- Strict parse using chosen format (UTC to avoid tz drift)%%00010java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat(fmt);%%00010sdf.setLenient(false);%%00010sdf.setTimeZone(java.util.TimeZone.getTimeZone(&quot;UTC&quot;));%%00010%%00010java.util.Date valueDate = null;%%00010try { valueDate = sdf.parse(raw); } catch (java.text.ParseException e) { valueDate = null; }%%00010if (valueDate == null) { out_reason = &quot;Invalid_calendar_date&quot;; return; }%%00010%%00010// Canonical ISO value for output%%00010java.text.SimpleDateFormat iso = new java.text.SimpleDateFormat(&quot;yyyy-MM-dd&quot;);%%00010iso.setLenient(false);%%00010iso.setTimeZone(java.util.TimeZone.getTimeZone(&quot;UTC&quot;));%%00010%%00010%%00010// --- Parse optional bounds: first try same fmt, then ISO yyyy-MM-dd%%00010java.util.Date startDate = null, endDate = null;%%00010%%00010if (!startStr.isEmpty()) {%%00010    try { startDate = sdf.parse(startStr); } catch (Exception ignored) {}%%00010    if (startDate == null) {%%00010        try { startDate = iso.parse(startStr); } catch (Exception ignored) {}%%00010    }%%00010    if (startDate == null) { out_reason = &quot;Invalid_start_threshold&quot;; return; }%%00010}%%00010%%00010if (!endStr.isEmpty()) {%%00010    try { endDate = sdf.parse(endStr); } catch (Exception ignored) {}%%00010    if (endDate == null) {%%00010        try { endDate = iso.parse(endStr); } catch (Exception ignored) {}%%00010    }%%00010    if (endDate == null) { out_reason = &quot;Invalid_end_threshold&quot;; return; }%%00010}%%00010%%00010// --- If both bounds present but swapped, flag configuration error%%00010if (startDate != null &amp;&amp; endDate != null &amp;&amp; startDate.after(endDate)) {%%00010    out_reason = &quot;Config_error_start_after_end&quot;;%%00010    return;%%00010}%%00010%%00010// --- Date is valid%%00010out_isDateValid = &quot;Valid&quot;;%%00010%%00010// --- Inclusive range check (if no bounds given, treat as in range)%%00010boolean geMin = (startDate == null) || !valueDate.before(startDate); // &gt;= min%%00010boolean leMax = (endDate   == null) || !valueDate.after(endDate);   // &lt;= max%%00010boolean inRange = geMin &amp;&amp; leMax;%%00010%%00010out_isInRange = Boolean.valueOf(inRange);%%00010if (!inRange) {%%00010    if (startDate != null &amp;&amp; valueDate.before(startDate))      out_reason = &quot;Below_min_inclusive&quot;;%%00010    else if (endDate != null &amp;&amp; valueDate.after(endDate))      out_reason = &quot;Above_max_inclusive&quot;;%%00010} else {%%00010    out_reason = &quot;&quot;;%%00010}%%00010%%00010%%00010"/>
+        <config key="jarFiles">
+            <entry key="array-size" type="xint" value="0"/>
+        </config>
+        <config key="outCols">
+            <entry key="array-size" type="xint" value="3"/>
+            <config key="0">
+                <entry key="Name" type="xstring" value="reason"/>
+                <entry key="JavaName" type="xstring" value="out_reason"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+            <config key="1">
+                <entry key="Name" type="xstring" value="inrange"/>
+                <entry key="JavaName" type="xstring" value="out_isInRange"/>
+                <entry key="JavaType" type="xstring" value="java.lang.Boolean"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.BooleanCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.BooleanCell$BooleanCellFactory.create(class java.lang.Boolean)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+            <config key="2">
+                <entry key="Name" type="xstring" value="isDateValid"/>
+                <entry key="JavaName" type="xstring" value="out_isDateValid"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.def.StringCell$StringCellFactory.createCell(class java.lang.String)"/>
+                <entry key="replaceExisting" type="xboolean" value="false"/>
+            </config>
+        </config>
+        <config key="outVars">
+            <entry key="array-size" type="xint" value="0"/>
+        </config>
+        <config key="inCols">
+            <entry key="array-size" type="xint" value="1"/>
+            <config key="0">
+                <entry key="Name" type="xstring" value="col"/>
+                <entry key="JavaName" type="xstring" value="c_col"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <config key="Type">
+                    <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+                    <entry key="is_null" type="xboolean" value="false"/>
+                </config>
+                <entry key="ConverterFactory" type="xstring" value="org.knime.core.data.convert.java.SimpleDataCellToJavaConverterFactory(StringValue,class java.lang.String,String)"/>
+            </config>
+        </config>
+        <config key="inVars">
+            <entry key="array-size" type="xint" value="3"/>
+            <config key="0">
+                <entry key="Name" type="xstring" value="date_range_check_end"/>
+                <entry key="JavaName" type="xstring" value="v_date_range_check_end"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <entry key="Type" type="xstring" value="STRING"/>
+            </config>
+            <config key="1">
+                <entry key="Name" type="xstring" value="date_range_check_start "/>
+                <entry key="JavaName" type="xstring" value="v_date_range_check_start"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <entry key="Type" type="xstring" value="STRING"/>
+            </config>
+            <config key="2">
+                <entry key="Name" type="xstring" value="user_date_format"/>
+                <entry key="JavaName" type="xstring" value="v_user_date_format"/>
+                <entry key="JavaType" type="xstring" value="java.lang.String"/>
+                <entry key="Type" type="xstring" value="STRING"/>
+            </config>
+        </config>
+        <entry key="version" type="xstring" value="version 1.x"/>
+        <entry key="templateUUID" type="xstring" isnull="true" value=""/>
+        <entry key="runOnExecute" type="xboolean" value="false"/>
+        <config key="bundles">
+            <entry key="array-size" type="xint" value="0"/>
+        </config>
+    </config>
+    <entry key="customDescription" type="xstring" isnull="true" value=""/>
+    <entry key="state" type="xstring" value="IDLE"/>
+    <entry key="factory" type="xstring" value="org.knime.base.node.jsnippet.JavaSnippetNodeFactory"/>
+    <entry key="node-name" type="xstring" value="Java Snippet"/>
+    <entry key="node-bundle-name" type="xstring" value="KNIME Java Snippet Nodes"/>
+    <entry key="node-bundle-symbolic-name" type="xstring" value="org.knime.jsnippets"/>
+    <entry key="node-bundle-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-bundle-version" type="xstring" value="5.7.0.v202508211821"/>
+    <entry key="node-feature-name" type="xstring" value="KNIME Javasnippet"/>
+    <entry key="node-feature-symbolic-name" type="xstring" value="org.knime.features.javasnippet.feature.group"/>
+    <entry key="node-feature-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-feature-version" type="xstring" value="5.7.0.v202508211821"/>
+    <config key="factory_settings"/>
+    <entry key="name" type="xstring" value="Java Snippet"/>
+    <entry key="hasContent" type="xboolean" value="false"/>
+    <entry key="isInactive" type="xboolean" value="false"/>
+    <config key="ports">
+        <config key="port_1">
+            <entry key="index" type="xint" value="1"/>
+            <entry key="port_dir_location" type="xstring" isnull="true" value=""/>
+        </config>
+    </config>
+    <config key="filestores">
+        <entry key="file_store_location" type="xstring" isnull="true" value=""/>
+        <entry key="file_store_id" type="xstring" isnull="true" value=""/>
+    </config>
+</config>

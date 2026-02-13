@@ -1,0 +1,974 @@
+{
+  "workflow_name": "Incorrect Totals",
+  "injection_date": "2026-02-13T10:06:56Z",
+  "source_file": "artifacts/node_comments.json",
+  "target_folder": "workflow_annotated/",
+  "annotation_format": "nodeAnnotation config block in settings.xml (leaf nodes) and workflow.knime (container nodes) -- text/plain, KNIME 5.7, annotation-version 20230412",
+  "summary": {
+    "total_in_comments_json": 307,
+    "injected": 193,
+    "skipped_existing": 114,
+    "not_found_in_workflow": 0,
+    "xml_validation_passed": true
+  },
+  "injected_by_stage": [
+    {
+      "stage_number": 1,
+      "stage_name": "File Upload",
+      "injected": 6,
+      "skipped": 1,
+      "not_found": 0
+    },
+    {
+      "stage_number": 2,
+      "stage_name": "Statistics of Dataset",
+      "injected": 5,
+      "skipped": 3,
+      "not_found": 0
+    },
+    {
+      "stage_number": 3,
+      "stage_name": "Data Validation",
+      "injected": 107,
+      "skipped": 72,
+      "not_found": 0
+    },
+    {
+      "stage_number": 4,
+      "stage_name": "Field Selection",
+      "injected": 7,
+      "skipped": 2,
+      "not_found": 0
+    },
+    {
+      "stage_number": 5,
+      "stage_name": "Incorrect Totals",
+      "injected": 16,
+      "skipped": 3,
+      "not_found": 0
+    },
+    {
+      "stage_number": 6,
+      "stage_name": "Analysis Dashboard & Report",
+      "injected": 52,
+      "skipped": 33,
+      "not_found": 0
+    }
+  ],
+  "skipped": [
+    {
+      "id": "#75",
+      "name": "Text View",
+      "stage_number": 1,
+      "reason": "existing_annotation",
+      "existing_text": "Title",
+      "control_ids": []
+    },
+    {
+      "id": "#75",
+      "name": "Text View",
+      "stage_number": 2,
+      "reason": "existing_annotation",
+      "existing_text": "Title",
+      "control_ids": []
+    },
+    {
+      "id": "#155",
+      "name": "Table View",
+      "stage_number": 2,
+      "reason": "existing_annotation",
+      "existing_text": "missing_values",
+      "control_ids": []
+    },
+    {
+      "id": "#154",
+      "name": "Table View",
+      "stage_number": 2,
+      "reason": "existing_annotation",
+      "existing_text": "stats_summary",
+      "control_ids": []
+    },
+    {
+      "id": "#75",
+      "name": "Text View",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Title",
+      "control_ids": []
+    },
+    {
+      "id": "#212",
+      "name": "Numeric Validation",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Numeric Validation",
+      "control_ids": []
+    },
+    {
+      "id": "#204",
+      "name": "Row Filter",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Filter rows where%%00010&quot;isCharValid&quot;%%00010equals &quot;Invalid&quot;",
+      "control_ids": []
+    },
+    {
+      "id": "#213",
+      "name": "String Evaluator",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "String Evaluator",
+      "control_ids": []
+    },
+    {
+      "id": "#1",
+      "name": "Component Input",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Receives the transaction dataset from the previous stage and makes it available to all validation sub-components within this stage.",
+      "control_ids": []
+    },
+    {
+      "id": "#231",
+      "name": "Column Filter",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Retains only the columns selected by the auditor via the Column Filter Widget, using the &quot;Numeric_Column_Selection&quot; variable to dynamically determine which columns to keep.",
+      "control_ids": []
+    },
+    {
+      "id": "#212",
+      "name": "Row Filter",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Filter rows where%%00010&quot;isCharValid&quot;%%00010equals &quot;Invalid&quot;",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the filtered dataset containing only the auditor-selected string columns to the next processing step, along with the completion signal variable.",
+      "control_ids": []
+    },
+    {
+      "id": "#214",
+      "name": "Java Snippet",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Applies comprehensive character validation logic to each cell value in the current column. For each value, it normalizes whitespace and Unicode encoding, then checks for UTF-8 mojibake patterns (garbl",
+      "control_ids": []
+    },
+    {
+      "id": "#1",
+      "name": "Component Input",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Receives the transaction dataset from the previous stage and makes it available to all validation sub-components within this stage.",
+      "control_ids": []
+    },
+    {
+      "id": "#200",
+      "name": "Column Filter",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Filters the dataset to retain only columns with string data types, presenting only text-based fields as candidates for validation.",
+      "control_ids": []
+    },
+    {
+      "id": "#217",
+      "name": "Variable Creator",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Creates a workflow variable named &quot;flow_numerical&quot; with the value &quot;done,&quot; signaling that the numeric validation process has completed.",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the filtered dataset containing only the auditor-selected string columns to the next processing step, along with the completion signal variable.",
+      "control_ids": []
+    },
+    {
+      "id": "#204",
+      "name": "Empty Table Switch",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Checks whether the table specification contains any columns. Routes to the main validation path if columns exist, or to an alternate path if the table is empty.",
+      "control_ids": []
+    },
+    {
+      "id": "#208",
+      "name": "Table Row to Variable",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Converts table specification data into workflow variables when the table is empty, providing default variable values for the alternate processing path.",
+      "control_ids": []
+    },
+    {
+      "id": "#196",
+      "name": "Column List Loop Start",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Initiates a loop that processes each selected string column one at a time, passing the current column name as a variable for each iteration.",
+      "control_ids": []
+    },
+    {
+      "id": "#198",
+      "name": "Column Renamer",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Renames the current loop column to a standardized name (&quot;col&quot;) using the current column name variable, so the downstream validation logic can reference a consistent column name regardless of",
+      "control_ids": []
+    },
+    {
+      "id": "#212",
+      "name": "Row Filter",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Filter rows where%%00010&quot;isCharValid&quot;%%00010equals &quot;Invalid&quot;",
+      "control_ids": []
+    },
+    {
+      "id": "#213",
+      "name": "Loop End",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Collects the validation results from all loop iterations into a single consolidated table, appending results from each column's validation pass.",
+      "control_ids": []
+    },
+    {
+      "id": "#209",
+      "name": "Empty Table Switch",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Checks whether the consolidated validation results contain any exception rows. Routes to the results display path if exceptions exist, or to a status message path if all values passed validation.",
+      "control_ids": []
+    },
+    {
+      "id": "#210",
+      "name": "Table Row to Variable",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Converts row data from the empty results path into workflow variables, enabling the status message and full dataset display to be controlled when no validation exceptions are found.",
+      "control_ids": []
+    },
+    {
+      "id": "#201",
+      "name": "Table View",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Displays an interactive data table showing the string validation exceptions, with columns for the field name, the original value, the validation status, and the failure reason.",
+      "control_ids": []
+    },
+    {
+      "id": "#232",
+      "name": "Table View",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Displays an interactive data table showing the full original dataset alongside the validation results for auditor reference.",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the filtered dataset containing only the auditor-selected string columns to the next processing step, along with the completion signal variable.",
+      "control_ids": []
+    },
+    {
+      "id": "#215",
+      "name": "Missing value",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Missing value",
+      "control_ids": []
+    },
+    {
+      "id": "#1",
+      "name": "Component Input",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Receives the transaction dataset from the previous stage and makes it available to all validation sub-components within this stage.",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the filtered dataset containing only the auditor-selected string columns to the next processing step, along with the completion signal variable.",
+      "control_ids": []
+    },
+    {
+      "id": "#204",
+      "name": "Empty Table Switch",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Checks whether the table specification contains any columns. Routes to the main validation path if columns exist, or to an alternate path if the table is empty.",
+      "control_ids": []
+    },
+    {
+      "id": "#230",
+      "name": "Table Row to Variable",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Converts the table specification information into workflow variables when date columns are present, making column metadata available for the validation loop.",
+      "control_ids": []
+    },
+    {
+      "id": "#208",
+      "name": "Table Row to Variable",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Converts table specification data into workflow variables when the table is empty, providing default variable values for the alternate processing path.",
+      "control_ids": []
+    },
+    {
+      "id": "#231",
+      "name": "Column Filter",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Retains only the columns selected by the auditor via the Column Filter Widget, using the &quot;Numeric_Column_Selection&quot; variable to dynamically determine which columns to keep.",
+      "control_ids": []
+    },
+    {
+      "id": "#154",
+      "name": "Column List Loop Start",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Initiates a loop that processes each selected numeric column one at a time, passing the current column name as a variable for each iteration.",
+      "control_ids": []
+    },
+    {
+      "id": "#158",
+      "name": "Column Renamer",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Renames the current loop column to a standardized name (&quot;col&quot;) using the current column name variable, so the downstream validation logic can reference a consistent column name regardless of",
+      "control_ids": []
+    },
+    {
+      "id": "#217",
+      "name": "Row Filter",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Filter rows where%%00010&quot;isCharValid&quot;%%00010equals &quot;Invalid&quot;",
+      "control_ids": []
+    },
+    {
+      "id": "#198",
+      "name": "Text View",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Displays a centered message reading &quot;No Invalid Numeric Fields Found In The Dataset&quot; when the validation produces no exceptions.",
+      "control_ids": []
+    },
+    {
+      "id": "#234",
+      "name": "Text View",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Displays a dynamic status message driven by workflow variables, providing context about the missing value validation processing status.",
+      "control_ids": []
+    },
+    {
+      "id": "#233",
+      "name": "Table View",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Displays an interactive data table showing the full original dataset alongside the string validation results for auditor reference.",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the filtered dataset containing only the auditor-selected string columns to the next processing step, along with the completion signal variable.",
+      "control_ids": []
+    },
+    {
+      "id": "#1",
+      "name": "Component Input",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Receives the transaction dataset from the previous stage and makes it available to all validation sub-components within this stage.",
+      "control_ids": []
+    },
+    {
+      "id": "#195",
+      "name": "Variable Creator",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Creates a workflow variable named &quot;missing_value_selection_flow&quot; with a value of &quot;done&quot; to signal that the column selection step has been completed.",
+      "control_ids": []
+    },
+    {
+      "id": "#181",
+      "name": "Component Input",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Receives the dataset and the date format variable from the date field selection component for validation processing.",
+      "control_ids": []
+    },
+    {
+      "id": "#183",
+      "name": "Component Output",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the merged variables and the filtered dataset to the downstream BoundaryRange Checks component.",
+      "control_ids": []
+    },
+    {
+      "id": "#186",
+      "name": "Component Input",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Receives the filtered dataset containing only the auditor-selected numeric columns into the validation processing sub-component.",
+      "control_ids": []
+    },
+    {
+      "id": "#232",
+      "name": "Extract Table Spec",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Extracts the column names and data types from the incoming dataset as a metadata table.",
+      "control_ids": []
+    },
+    {
+      "id": "#204",
+      "name": "Empty Table Switch",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Checks whether the table specification contains any columns. Routes to the main validation path if columns exist, or to an alternate path if the table is empty.",
+      "control_ids": []
+    },
+    {
+      "id": "#230",
+      "name": "Table Row to Variable",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Converts the table specification information into workflow variables when date columns are present, making column metadata available for the validation loop.",
+      "control_ids": []
+    },
+    {
+      "id": "#208",
+      "name": "Table Row to Variable",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Converts table specification data into workflow variables when the table is empty, providing default variable values for the alternate processing path.",
+      "control_ids": []
+    },
+    {
+      "id": "#198",
+      "name": "Text View",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Displays a centered message reading &quot;No Invalid Numeric Fields Found In The Dataset&quot; when the validation produces no exceptions.",
+      "control_ids": []
+    },
+    {
+      "id": "#231",
+      "name": "Column Filter",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Retains only the columns selected by the auditor via the Column Filter Widget, using the &quot;Numeric_Column_Selection&quot; variable to dynamically determine which columns to keep.",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the filtered dataset containing only the auditor-selected string columns to the next processing step, along with the completion signal variable.",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the filtered dataset containing only the auditor-selected string columns to the next processing step, along with the completion signal variable.",
+      "control_ids": []
+    },
+    {
+      "id": "#217",
+      "name": "Variable Creator",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Creates a workflow variable named &quot;flow_numerical&quot; with the value &quot;done,&quot; signaling that the numeric validation process has completed.",
+      "control_ids": []
+    },
+    {
+      "id": "#1",
+      "name": "Component Input",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Receives the transaction dataset from the previous stage and makes it available to all validation sub-components within this stage.",
+      "control_ids": []
+    },
+    {
+      "id": "#181",
+      "name": "Component Input",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Receives the dataset and the date format variable from the date field selection component for validation processing.",
+      "control_ids": []
+    },
+    {
+      "id": "#218",
+      "name": "Single Selection Widget",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Presents a dropdown menu labeled &quot;Select Your Date Format&quot; with eight date format options including dd/MM/yyyy, MM/dd/yyyy, yyyy-MM-dd, yyyy/MM/dd, dd-MM-yyyy, MM-dd-yyyy, dd.MM.yyyy, and yy",
+      "control_ids": []
+    },
+    {
+      "id": "#180",
+      "name": "Column Selection Widget",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Presents a dropdown labeled &quot;Select Numeric column to validate Boundary Test&quot; that lists available numeric columns, with a default selection of &quot;Invoice Amount.&quot;",
+      "control_ids": []
+    },
+    {
+      "id": "#177",
+      "name": "Merge Variables",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Consolidates the flow variables produced by the column selection widget, minimum threshold widget, and maximum threshold widget into a single variable flow.",
+      "control_ids": []
+    },
+    {
+      "id": "#183",
+      "name": "Component Output",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the merged variables and the filtered dataset to the downstream BoundaryRange Checks component.",
+      "control_ids": []
+    },
+    {
+      "id": "#210",
+      "name": "Table Row to Variable",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Converts row data from the empty results path into workflow variables, enabling the status message and full dataset display to be controlled when no validation exceptions are found.",
+      "control_ids": []
+    },
+    {
+      "id": "#186",
+      "name": "Component Input",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Receives the filtered dataset containing only the auditor-selected numeric columns into the validation processing sub-component.",
+      "control_ids": []
+    },
+    {
+      "id": "#232",
+      "name": "Extract Table Spec",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Extracts the column names and data types from the incoming dataset as a metadata table.",
+      "control_ids": []
+    },
+    {
+      "id": "#204",
+      "name": "Empty Table Switch",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Checks whether the table specification contains any columns. Routes to the main validation path if columns exist, or to an alternate path if the table is empty.",
+      "control_ids": []
+    },
+    {
+      "id": "#230",
+      "name": "Table Row to Variable",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Converts the table specification information into workflow variables when date columns are present, making column metadata available for the validation loop.",
+      "control_ids": []
+    },
+    {
+      "id": "#208",
+      "name": "Table Row to Variable",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Converts table specification data into workflow variables when the table is empty, providing default variable values for the alternate processing path.",
+      "control_ids": []
+    },
+    {
+      "id": "#198",
+      "name": "Text View",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Displays a centered message reading &quot;No Invalid Numeric Fields Found In The Dataset&quot; when the validation produces no exceptions.",
+      "control_ids": []
+    },
+    {
+      "id": "#231",
+      "name": "Column Filter",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Retains only the columns selected by the auditor via the Column Filter Widget, using the &quot;Numeric_Column_Selection&quot; variable to dynamically determine which columns to keep.",
+      "control_ids": []
+    },
+    {
+      "id": "#220",
+      "name": "Column Renamer",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Renames the selected numeric column to a standardized name (&quot;col&quot;) using the column selection variable to determine which column to rename.",
+      "control_ids": []
+    },
+    {
+      "id": "#219",
+      "name": "Java Snippet",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Applies comprehensive validation logic to each value in the selected column. First verifies that the value is a valid number by handling various formats, currencies, and encoding variations. Then comp",
+      "control_ids": []
+    },
+    {
+      "id": "#221",
+      "name": "Column Renamer",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Renames the standardized &quot;col&quot; column back to the original column name selected by the auditor, using the column selection variable.",
+      "control_ids": []
+    },
+    {
+      "id": "#183",
+      "name": "Table View",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Displays an interactive table showing the validation results, including the original values, the in-range status, validity status, and reason codes for any issues found.",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the filtered dataset containing only the auditor-selected string columns to the next processing step, along with the completion signal variable.",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 3,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the filtered dataset containing only the auditor-selected string columns to the next processing step, along with the completion signal variable.",
+      "control_ids": []
+    },
+    {
+      "id": "#20",
+      "name": "Column Selection Widget",
+      "stage_number": 4,
+      "reason": "existing_annotation",
+      "existing_text": "Inv_Date",
+      "control_ids": []
+    },
+    {
+      "id": "#75",
+      "name": "Text View",
+      "stage_number": 4,
+      "reason": "existing_annotation",
+      "existing_text": "Title",
+      "control_ids": []
+    },
+    {
+      "id": "#4",
+      "name": "Expression",
+      "stage_number": 5,
+      "reason": "existing_annotation",
+      "existing_text": "Compute totals:%%00010Quantity * price",
+      "control_ids": []
+    },
+    {
+      "id": "#67",
+      "name": "Expression",
+      "stage_number": 5,
+      "reason": "existing_annotation",
+      "existing_text": "Compute difference%%00010between existing totals%%00010and newly calculated %%00010totals to spot discrepancies",
+      "control_ids": []
+    },
+    {
+      "id": "#61",
+      "name": "Expression",
+      "stage_number": 5,
+      "reason": "existing_annotation",
+      "existing_text": "Label rows%%00010if there's a differnce",
+      "control_ids": []
+    },
+    {
+      "id": "#227",
+      "name": "Text View",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Title",
+      "control_ids": []
+    },
+    {
+      "id": "#49",
+      "name": "Full Report",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Full Report",
+      "control_ids": []
+    },
+    {
+      "id": "#43",
+      "name": "Refresh Button Widget",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Report",
+      "control_ids": []
+    },
+    {
+      "id": "#50",
+      "name": "Date_Time Widget",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "from",
+      "control_ids": []
+    },
+    {
+      "id": "#49",
+      "name": "Date_Time Widget",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "to",
+      "control_ids": []
+    },
+    {
+      "id": "#70",
+      "name": "Text View",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Line",
+      "control_ids": []
+    },
+    {
+      "id": "#1",
+      "name": "Component Input",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Receives the transaction dataset with analysis results into the Full Report component for use in report assembly and visualization.",
+      "control_ids": []
+    },
+    {
+      "id": "#75",
+      "name": "Text View",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Report Period",
+      "control_ids": []
+    },
+    {
+      "id": "#76",
+      "name": "Text View",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Title",
+      "control_ids": []
+    },
+    {
+      "id": "#66",
+      "name": "Component Input",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Converts the &quot;from&quot; and &quot;to&quot; date variables from their raw format into standardized date and time strings suitable for display in the report. This involves configuring date/time fo",
+      "control_ids": []
+    },
+    {
+      "id": "#40",
+      "name": "Text View",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Header",
+      "control_ids": []
+    },
+    {
+      "id": "#58",
+      "name": "Text View",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Usage of Analytic",
+      "control_ids": []
+    },
+    {
+      "id": "#59",
+      "name": "Text View",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Analytic Description",
+      "control_ids": []
+    },
+    {
+      "id": "#60",
+      "name": "Text View",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Distribution of Incorrect Totals",
+      "control_ids": []
+    },
+    {
+      "id": "#61",
+      "name": "Text View",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Detailed Report",
+      "control_ids": []
+    },
+    {
+      "id": "#62",
+      "name": "Text View",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Conclution",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the formatted date/time flow variables out of the date formatting component back to the parent report content component.",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the formatted date/time flow variables out of the date formatting component back to the parent report content component.",
+      "control_ids": []
+    },
+    {
+      "id": "#60",
+      "name": "Text View",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Distribution of Incorrect Totals",
+      "control_ids": []
+    },
+    {
+      "id": "#61",
+      "name": "Component Input",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Receives the transaction dataset containing the incorrect totals analysis results from the previous stage, including all computed fields such as calculated totals, variances, and exception status labe",
+      "control_ids": []
+    },
+    {
+      "id": "#72",
+      "name": "Create Temp Folder",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Creates a temporary folder with a file path variable named &quot;pdf-report&quot; pointing to a file named &quot;Incorrect Totals&quot; with a PDF extension, providing the storage location for the gen",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the formatted date/time flow variables out of the date formatting component back to the parent report content component.",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the formatted date/time flow variables out of the date formatting component back to the parent report content component.",
+      "control_ids": []
+    },
+    {
+      "id": "#75",
+      "name": "Send exception",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Send exception",
+      "control_ids": []
+    },
+    {
+      "id": "#1",
+      "name": "Component Input",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Receives the transaction dataset with analysis results into the Full Report component for use in report assembly and visualization.",
+      "control_ids": []
+    },
+    {
+      "id": "#75",
+      "name": "Email",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Email",
+      "control_ids": []
+    },
+    {
+      "id": "#61",
+      "name": "Component Input",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Receives the transaction dataset containing the incorrect totals analysis results from the previous stage, including all computed fields such as calculated totals, variances, and exception status labe",
+      "control_ids": []
+    },
+    {
+      "id": "#37",
+      "name": "String Widget",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Mail",
+      "control_ids": []
+    },
+    {
+      "id": "#35",
+      "name": "Value Selection Widget",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "To",
+      "control_ids": []
+    },
+    {
+      "id": "#59",
+      "name": "Text View",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Analytic Description",
+      "control_ids": []
+    },
+    {
+      "id": "#51",
+      "name": "Refresh Button Widget",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "mail",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the formatted date/time flow variables out of the date formatting component back to the parent report content component.",
+      "control_ids": []
+    },
+    {
+      "id": "#2",
+      "name": "Component Output",
+      "stage_number": 6,
+      "reason": "existing_annotation",
+      "existing_text": "Passes the formatted date/time flow variables out of the date formatting component back to the parent report content component.",
+      "control_ids": []
+    }
+  ],
+  "not_found": [],
+  "errors": []
+}

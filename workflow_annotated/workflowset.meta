@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This file is auto-generated and is overwritten each time the workflow is saved.
+    The metadata have moved to the `workflow-metadata.xml` file.-->
+<KNIMEMetaInfo nrOfElements="2" xmlns="http://www.knime.org/2.9/metainfo">
+    <element form="multiline" name="Comments" read-only="false"><![CDATA[<p><strong>Incorrect Totals</strong></p><p>This workflow is useful to identify transactions that contain incorrect total amounts. It can be applied to a wide variety of data (e.g., invoices, purchase orders, accounts receivable etc.)</p><p>This analytic identifies transactions where the total amount is incorrect based on a comparison with the calculated amount (unit quantity multiplied by unit price). These types of errors can be either unintentional or deliberate.</p>
+
+TAGS: Audit,Finance,Total amounts,accounting]]></element>
+    <element form="text" name="Last Edited" read-only="true">2025-10-02 12:34:21 +0200</element>
+</KNIMEMetaInfo>
